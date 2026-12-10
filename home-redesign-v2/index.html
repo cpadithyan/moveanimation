@@ -234,6 +234,7 @@ button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .swb.aura .alogo{width:26px;height:26px}
 @media (prefers-reduced-motion:reduce){.swb .beam{display:none}}
 /* company logo options */
+.minis .mcard img{margin:0 auto}
 .minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;margin-top:18px;justify-items:center}
 .opt-card{width:250px}
 .opt-card h4{font-size:14px;margin:0 0 2px}
@@ -717,7 +718,9 @@ function paletteHTML(){
 
 function ph(t,k){return '<span class="ph '+k+'">'+t+'</span>';}
 function logosHTML(){
-  const T=k=>ph('TIGS logo',k), S=k=>ph('Sukhaprada Life Sciences logo',k);
+  const TIGS='logos/tigs.png',SUKHA='logos/sukhaprada.png';
+  const im=(src,h,alt)=>'<img src="'+src+'" alt="'+alt+'" style="height:'+h+'px;width:auto;display:block">';
+  const T=k=>im(TIGS,{t:30,tb:46}[k],'TIGS'), S=k=>im(SUKHA,{s:46,sb:56}[k],'Sukhaprada Life Sciences');
   const A='<img class="alogo" style="width:'+'##'+'px;height:##px" src="'+LOGO+'" alt="">';
   const aura=w=>'<img src="'+LOGO+'" alt="" style="width:'+w+'px;height:'+w+'px;object-fit:contain">';
   const st='<div class="mst"><span>12:47</span><span>5G</span></div>';
@@ -727,14 +730,14 @@ function logosHTML(){
    ['2. Welcome / sign-in footer','Seen before sign-in. Builds trust at the moment someone enters their phone number.',
     st+'<div class="body" style="align-items:center"><div style="margin:18px 0 8px">'+aura(80)+'</div><div style="font-weight:700;font-size:15px;margin-bottom:4px">Welcome</div><div class="gray" style="width:80%"></div><div class="gray" style="width:60%"></div><div class="mcard" style="width:100%;margin-top:12px">+91 &nbsp;98xxx xxxxx</div><div class="btnm" style="width:100%">Send code</div><div style="flex:1"></div><div class="cap">A PRODUCT OF</div><div class="lrow">'+S('s')+'<span class="sep"></span>'+T('t')+'</div></div>'],
    ['3. About AURA page','Profile, then About AURA (already exists). Quiet, always findable, never in the way. The place for full names and the version.',
-    st+'<div class="body"><div style="font-weight:700;font-size:15px;margin-bottom:8px">About AURA</div><div style="text-align:center;margin:6px 0 10px">'+aura(64)+'<div style="font-size:10px;color:var(--mute)">Version 1.1.0</div></div><div class="mcard"><div class="cap" style="text-align:left">OWNED BY</div>'+S('sb')+'</div><div class="mcard"><div class="cap" style="text-align:left">DESIGNED AND BUILT BY</div>'+T('tb')+'</div><div class="mrow"><span>Privacy policy</span><span>\u203a</span></div><div class="mrow"><span>Terms</span><span>\u203a</span></div></div>'],
+    st+'<div class="body"><div style="font-weight:700;font-size:15px;margin-bottom:8px">About AURA</div><div style="text-align:center;margin:6px 0 10px">'+aura(48)+'<div style="font-size:10px;color:var(--mute)">Version 1.1.0</div></div><div class="mcard"><div class="cap" style="text-align:left">OWNED BY</div>'+S('sb')+'</div><div class="mcard"><div class="cap" style="text-align:left">DESIGNED AND BUILT BY</div>'+T('tb')+'</div><div class="mrow"><span>Privacy policy</span><span>\u203a</span></div><div class="mrow"><span>Terms</span><span>\u203a</span></div></div>'],
    ['4. Bottom of the Profile menu','Appears after the last menu row, with the version. Seen by anyone who opens Profile, without a new screen.',
     st+'<div class="body"><div style="font-weight:700;font-size:15px;margin-bottom:6px">Profile</div><div class="mrow"><span>Your details</span><span>\u203a</span></div><div class="mrow"><span>Health areas</span><span>\u203a</span></div><div class="mrow"><span>Reminders</span><span>\u203a</span></div><div class="mrow"><span>Help</span><span>\u203a</span></div><div style="flex:1"></div><div style="text-align:center;padding-bottom:6px"><div class="lrow">'+S('s')+'<span class="sep"></span>'+T('t')+'</div><div class="cap" style="margin-top:6px">AURA 1.1.0 \u00b7 \u00a9 Sukhaprada Life Sciences</div></div></div>'],
    ['5. End of the Home scroll','Seen only when someone scrolls to the very bottom of Home. Most visible of the quiet options, but adds clutter to the main screen.',
     st+'<div class="body"><div class="mcard"><b>Today\'s check-in</b><div class="gray"></div></div><div class="mcard"><b>Your health areas</b><div class="gray"></div><div class="gray" style="width:70%"></div></div><div style="font-size:9px;font-style:italic;color:var(--mute);margin:2px 0 8px">AURA is not a medical device\u2026</div><div style="text-align:center;margin-top:auto"><div class="cap">AURA BY</div><div class="lrow">'+S('s')+'<span class="sep"></span>'+T('t')+'</div></div></div><div class="bar5"><span>Home</span><span>Cycle</span><span>+</span><span>Insights</span><span>Move</span></div>']
   ];
   return `<h2>Company logos</h2>
-  <p class="lead">Five places for the TIGS and Sukhaprada Life Sciences logos. The dashed boxes are placeholders: I do not have the logo files yet. Colours follow the palette chosen above.</p>
+  <p class="lead">Five places for the TIGS and Sukhaprada Life Sciences logos. Real logos are used. Colours follow the palette chosen above.</p>
   <div class="minis">${cards.map(c=>'<div class="opt-card"><h4>'+c[0]+'</h4><p class="why">'+c[1]+'</p><div class="mini">'+c[2]+'</div></div>').join('')}</div>
   <div class="pick"><b>My suggestion:</b> use 1 and 3 together. The launch screen gives the company credit every time the app opens, and About AURA holds the full details. Add 2 if the company wants the logos seen before sign-in. Avoid 5: it adds clutter to the screen people use most.</div>`;
 }
