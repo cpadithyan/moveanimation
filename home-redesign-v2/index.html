@@ -463,17 +463,6 @@ function homeHTML(){
     <span class="av" aria-hidden="true">A</span>
   </header>
 
-  <section class="esc" aria-label="Health alert">
-    <div class="esc-head">
-      <span class="bub">${ic('alert')}</span>
-      <div><b>Fatigue has been frequent</b><p>Fatigue was logged on 5 of the last 7 days. Consider mentioning it at your next visit.</p></div>
-      <button class="x" aria-label="Dismiss alert" onclick="toast('Dismissed. Paused for 5 days')">${ic('close')}</button>
-    </div>
-    <p class="esc-note">AURA is not a medical device and does not diagnose, treat, cure, or prevent any medical condition. This is a pattern in your own logs. Always verify with a qualified health professional.</p>
-    <div class="esc-act"><span>Already tested?</span><button onclick="toast('Noted')">Yes, I have it</button><button onclick="toast('Noted')">No, ruled out</button></div>
-    <small>Pauses 5 days if dismissed</small>
-  </section>
-
   ${periodHTML()}
 
   <section class="card" aria-label="Today's check-in">
