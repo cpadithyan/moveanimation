@@ -26,12 +26,13 @@ header p{color:var(--mute);font-size:16px;line-height:1.55;max-width:560px;margi
 .mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding-bottom:8px}
 .mid img{width:128px;height:128px;object-fit:contain}
 .mid p{font-size:12px;color:var(--mute)}
-.foot{flex:none;padding:0 10px 28px;text-align:center}
-.foot img{display:block;margin:0 auto;width:auto}
-.sk{height:92px}.tg{height:30px}
-.lab{font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin:7px 0 4px;line-height:1.35}
+.foot{flex:none;margin:0 12px 14px;padding:16px 10px 16px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:22px}
+.foot img{display:block;margin:0 auto}
+.sk{width:84px;height:auto}.tg{width:84px;height:auto}
+.lab{display:flex;align-items:center;gap:8px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:12px 0 11px;line-height:1.35;text-align:center;font-weight:500}.lab:before,.lab:after{content:"";flex:1;height:1px;background:var(--line)}
 .row{display:flex;align-items:center;justify-content:center}
-.row{gap:14px}.row .sk{height:80px}.row .tg{height:28px}.row .sep{width:1px;height:52px;background:var(--line)}
+.row{gap:12px}.row img{flex:none}.row .sk{width:auto;height:58px}.row .tg{width:96px;height:auto}.row .sep{width:1px;height:48px;background:var(--line)}
+.notes{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 26px;margin-top:30px;max-width:760px;margin-left:auto;margin-right:auto}.notes h3{font-size:16px;margin-bottom:10px}.notes ul{margin-left:18px;font-size:14px;line-height:1.6;color:var(--ink)}.notes li{margin-bottom:6px}
 footer{text-align:center;color:var(--mute);font-size:13px;margin-top:34px}
 </style>
 </head>
@@ -75,6 +76,16 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:34px}
       </div>
     </section>
   </div>
+  <section class="notes">
+    <h3>Design notes</h3>
+    <ul>
+      <li><b>Same size.</b> In Versions 2 and 3 both logos are the same width, so neither looks lost. In Version 1 they are matched by visual weight, since the two logos have different shapes.</li>
+      <li><b>White credit card.</b> The logos sit on a white card at the bottom, separate from the AURA mark above. This keeps the launch screen calm and gives the logos a clean background.</li>
+      <li><b>Hairline label.</b> “Knowledge partner” sits between two thin lines, so it reads as a quiet caption, not a headline.</li>
+      <li><b>Even spacing.</b> The gap above and below the caption is equal, and both logos are centred on one line.</li>
+      <li><b>Keep the real colours.</b> Do not recolour the company logos. Keep a clear space around them at least as wide as the Sukhaprada ring.</li>
+    </ul>
+  </section>
   <footer>Mock-up only. Layout shown on the launch screen; the same block can be used on the sign-in screen and the About page.</footer>
 </div>
 </body>
