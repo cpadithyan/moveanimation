@@ -725,9 +725,23 @@ function logosHTML(){
    ['5. End of the Home scroll','Seen only when someone scrolls to the very bottom of Home. Most visible of the quiet options, but adds clutter to the main screen.',
     st+'<div class="body"><div class="mcard"><b>Today\'s check-in</b><div class="gray"></div></div><div class="mcard"><b>Your health areas</b><div class="gray"></div><div class="gray" style="width:70%"></div></div><div style="font-size:9px;font-style:italic;color:var(--mute);margin:2px 0 8px">AURA is not a medical device\u2026</div><div style="text-align:center;margin-top:auto"><div class="cap">AURA BY</div><div class="lrow">'+S('s')+'<span class="sep"></span>'+T('t')+'</div></div></div><div class="bar5"><span>Home</span><span>Cycle</span><span>+</span><span>Insights</span><span>Move</span></div>']
   ];
+
+  const lock=(v)=>{
+    const im2=(src,h,alt)=>'<img src="'+src+'" alt="'+alt+'" style="height:'+h+'px;width:auto;display:block;margin:0 auto">';
+    const SK=im2(SUKHA,84,'Sukhaprada Life Sciences'), TG=im2(TIGS,46,'TIGS');
+    const lab=t=>'<div style="font-size:9.5px;letter-spacing:.06em;color:var(--mute);text-transform:uppercase;margin:6px 0 3px;text-align:center">'+t+'</div>';
+    let inner;
+    if(v===1) inner='<div style="display:flex;align-items:center;justify-content:center;gap:12px">'+im2(SUKHA,84,'Sukhaprada Life Sciences')+'<span style="width:1px;height:46px;background:var(--line)"></span>'+TG+'</div>';
+    else if(v===2) inner=SK+lab('Knowledge partner')+TG;
+    else inner=SK+lab('Developed with<br>Knowledge partner')+TG;
+    return st+'<div class="body" style="align-items:center;justify-content:space-between"><span></span><div style="text-align:center">'+aura(110)+'<div style="font-size:11px;color:var(--mute);margin-top:6px">Early awareness for women\'s health</div></div><div style="width:100%;padding-bottom:10px">'+inner+'</div></div>';
+  };
+  const vers=[['Version 1','Sukhaprada logo with the TIGS logo beside it, TIGS a little smaller. No text.',1],['Version 2','Sukhaprada logo, and below it "Knowledge partner" with the TIGS logo.',2],['Version 3','Sukhaprada logo, and below it "Developed with Knowledge partner" with the TIGS logo.',3]];
+  const lockHTML='<h3 style="margin-top:34px">Logo versions for review</h3><p class="lead">Sukhaprada is a little bigger than TIGS, and TIGS stays large enough to read. Shown on the launch screen; the same block can go on any of the 5 places above.</p><div class="minis">'+vers.map(v=>'<div class="opt-card"><h4>'+v[0]+'</h4><p class="why">'+v[1]+'</p><div class="mini">'+lock(v[2])+'</div></div>').join('')+'</div>';
   return `<h2>Company logos</h2>
   <p class="lead">Five places for the TIGS and Sukhaprada Life Sciences logos. Real logos are used. Colours follow the palette chosen above.</p>
   <div class="minis">${cards.map(c=>'<div class="opt-card"><h4>'+c[0]+'</h4><p class="why">'+c[1]+'</p><div class="mini">'+c[2]+'</div></div>').join('')}</div>
+  ${lockHTML}
   <div class="pick"><b>My suggestion:</b> use 1 and 3 together. The launch screen gives the company credit every time the app opens, and About AURA holds the full details. Add 2 if the company wants the logos seen before sign-in. Avoid 5: it adds clutter to the screen people use most.</div>`;
 }
 function changesHTML(){
