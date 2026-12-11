@@ -707,7 +707,7 @@ function paletteHTML(){
 
 function ph(t,k){return '<span class="ph '+k+'">'+t+'</span>';}
 function logosHTML(){
-  const TIGS='logos/tigs.png',SUKHA='logos/sukhaprada.png';
+  const TIGS='logos/tigs-crop.png',SUKHA='logos/sukhaprada-crop.png';
   const im=(src,h,alt)=>'<img src="'+src+'" alt="'+alt+'" style="height:'+h+'px;width:auto;display:block">';
   const T=k=>im(TIGS,{t:30,tb:46}[k],'TIGS'), S=k=>im(SUKHA,{s:46,sb:56}[k],'Sukhaprada Life Sciences');
   const A='<img class="alogo" style="width:'+'##'+'px;height:##px" src="'+LOGO+'" alt="">';
