@@ -1,4 +1,4 @@
-/* Shared by all six designs: the phone, the controls beside it, and the quiet parts of Home. */
+/* Shared by all four designs: the phone, the controls beside it, and the quiet parts of Home. */
 /* Each design sets its own colours. A phase always has its name beside its colour. */
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Anek Latin","Anek Devanagari","Anek Tamil","Anek Telugu","Anek Kannada","Anek Malayalam","Noto Sans",system-ui,sans-serif;background:#DEDEE2;color:#1E1A22;min-height:100vh;display:flex;flex-wrap:wrap;gap:40px;justify-content:center;align-items:flex-start;padding:28px 20px;font-size:16px;line-height:1.45}

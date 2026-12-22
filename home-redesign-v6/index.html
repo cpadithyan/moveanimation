@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,100..800&family=Anek+Devanagari&family=Anek+Tamil&family=Anek+Telugu&family=Anek+Kannada&family=Anek+Malayalam&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--w:351px;--k:.9}
+:root{--w:310px;--k:.79487}
 body{font-family:"Anek Latin","Anek Devanagari","Anek Tamil","Anek Telugu","Anek Kannada","Anek Malayalam",system-ui,sans-serif;font-size:17px;line-height:1.45;color:#1C1B22;background:#DEDEE2}
 button{font:inherit;border:0;cursor:pointer}
 :focus-visible{outline:3px solid #1C1B22;outline-offset:3px}
@@ -23,7 +23,7 @@ header p{margin-top:8px;max-width:64ch}
 .set{display:flex;flex-wrap:wrap;gap:6px}
 .set button{background:#fff;color:inherit;border-radius:8px;min-height:40px;padding:6px 13px;font-size:16px}
 .set button[aria-pressed=true]{background:#1C1B22;color:#fff}
-.row{display:grid;grid-template-columns:repeat(3,var(--w));justify-content:space-evenly;gap:56px 24px;max-width:1440px;margin:auto;padding:32px}
+.row{display:grid;grid-template-columns:repeat(4,var(--w));justify-content:space-evenly;gap:56px 24px;max-width:1440px;margin:auto;padding:32px}
 .shell{width:var(--w);height:calc(844px*var(--k));border-radius:34px;overflow:hidden;outline:7px solid #17131A;background:#fff}
 iframe{width:390px;height:844px;border:0;transform:scale(var(--k));transform-origin:0 0;display:block}
 h2{font-size:25px;font-weight:680;line-height:1.2;margin:24px 0 4px}
@@ -32,18 +32,18 @@ dl{margin:12px 0}dt{font-weight:650}dd{margin-bottom:8px;color:#4A4852}
 article a{color:inherit;font-weight:650;display:inline-block;padding:8px 0;text-underline-offset:4px}
 .talk{max-width:1440px;margin:auto;padding:8px 32px 64px}
 .talk ul{margin:8px 0 0 20px;max-width:70ch}.talk li{margin-bottom:6px}
-@media(max-width:1180px){.row{grid-template-columns:repeat(2,var(--w));justify-content:space-evenly}}
+@media(max-width:1380px){.row{grid-template-columns:repeat(2,var(--w));justify-content:space-evenly}}
 @media(max-width:720px){.row{grid-template-columns:var(--w);justify-content:center;padding:24px 16px}header,.talk{padding-left:20px;padding-right:20px}h1{font-size:32px}.bar{position:static}.bar>div{padding:12px 20px}}
 </style>
 </head>
 <body>
 <header><h1>AURA Home, version 6: new colours, new designs</h1>
-<p>Six new designs, each in its own colours. All of them show Menstrual, Follicular, Ovulation and Luteal by name. All six phones work: tap phases, days and Check in. The buttons below change all six together, so you compare the same moment.</p></header>
+<p>Four new designs, each in its own colours. All of them show Menstrual, Follicular, Ovulation and Luteal by name. All four phones work: tap phases, days and Check in. The buttons below change all four together, so you compare the same moment.</p></header>
 <div class="bar"><div><div class="set" id="s" role="group" aria-label="Situation"></div><div class="set" id="l" role="group" aria-label="Language"></div><div class="set" id="d" role="group" aria-label="Theme"></div></div></div>
 <div class="row"><article>
 <div class="shell"><iframe src="1-bands.html?embed" title="1. The bands, clickable"></iframe></div>
 <h2>1. The bands</h2><p class="col">Coral, yellow, green and violet</p><p>Four colour bands, one per phase. The phase of the day opens and shows her day.</p>
-<dl><dt>Good at</dt><dd>The phases are the page. Nobody has to learn how to read it.</dd><dt>Watch out</dt><dd>Four strong colours at once. The least calm of the six.</dd></dl>
+<dl><dt>Good at</dt><dd>The phases are the page. Nobody has to learn how to read it.</dd><dt>Watch out</dt><dd>Four strong colours at once. The least calm of the four.</dd></dl>
 <a href="1-bands.html">Open 1 full size</a>
 </article><article>
 <div class="shell"><iframe src="2-moon.html?embed" title="2. The moon, clickable"></iframe></div>
@@ -60,16 +60,6 @@ article a{color:inherit;font-weight:650;display:inline-block;padding:8px 0;text-
 <h2>4. The tiles</h2><p class="col">Tangerine and navy</p><p>Home as colour tiles: the day, Check in, the four phases, then the health areas.</p>
 <dl><dt>Good at</dt><dd>Everything is one tap. Easy to add or move a tile later.</dd><dt>Watch out</dt><dd>Many things ask for attention at the same time.</dd></dl>
 <a href="4-tiles.html">Open 4 full size</a>
-</article><article>
-<div class="shell"><iframe src="5-plant.html?embed" title="5. The plant, clickable"></iframe></div>
-<h2>5. The plant</h2><p class="col">Leaf green</p><p>One plant in four stages: seed, leaves, flower, fruit.</p>
-<dl><dt>Good at</dt><dd>Can be understood without reading. The friendliest of the six.</dd><dt>Watch out</dt><dd>A flower and fruit can remind people of pregnancy. Check this with users.</dd></dl>
-<a href="5-plant.html">Open 5 full size</a>
-</article><article>
-<div class="shell"><iframe src="6-quilt.html?embed" title="6. The quilt, clickable"></iframe></div>
-<h2>6. The quilt</h2><p class="col">Block-print blue</p><p>28 patches, one per day, with a printed pattern for each phase.</p>
-<dl><dt>Good at</dt><dd>Works without colour, because the patterns differ. The whole month is visible.</dd><dt>Watch out</dt><dd>Close to a calendar, which the team removed in an earlier round.</dd></dl>
-<a href="6-quilt.html">Open 6 full size</a>
 </article></div>
 <section class="talk"><h2>Questions for the team</h2>
 <ul>
