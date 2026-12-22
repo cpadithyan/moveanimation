@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AURA Home: six designs in raspberry</title>
+<script>/* a web address without the last / would break the links below */if(location.protocol!=='file:'&&!/(\/|\.html)$/.test(location.pathname)&&!/\/index$/.test(location.pathname))location.replace(location.pathname+'/')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,100..800&family=Anek+Devanagari&family=Anek+Tamil&family=Anek+Telugu&family=Anek+Kannada&family=Anek+Malayalam&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--w:351px;--k:.9}
+body{font-family:"Anek Latin","Anek Devanagari","Anek Tamil","Anek Telugu","Anek Kannada","Anek Malayalam",system-ui,sans-serif;font-size:17px;line-height:1.45;color:#2B0D20;background:#E3DCE0}
+button{font:inherit;border:0;cursor:pointer}
+:focus-visible{outline:3px solid #2B0D20;outline-offset:3px}
+header{padding:36px 32px 0;max-width:1440px;margin:auto}
+h1{font-size:40px;line-height:1.08;font-weight:700;font-stretch:108%;letter-spacing:-.01em}
+header p{margin-top:8px;max-width:64ch}
+.bar{position:sticky;top:0;z-index:2;background:#E3DCE0;border-bottom:1px solid #CDBFC7;margin-top:20px}
+.bar>div{max-width:1440px;margin:auto;padding:12px 32px;display:flex;flex-wrap:wrap;gap:10px 28px}
+.set{display:flex;flex-wrap:wrap;gap:6px}
+.set button{background:#fff;color:inherit;border-radius:8px;min-height:40px;padding:6px 13px;font-size:16px}
+.set button[aria-pressed=true]{background:#2B0D20;color:#fff}
+.row{display:grid;grid-template-columns:repeat(3,var(--w));justify-content:space-evenly;gap:56px 24px;max-width:1440px;margin:auto;padding:32px}
+.shell{width:var(--w);height:calc(844px*var(--k));border-radius:34px;overflow:hidden;outline:7px solid #17131A;background:#fff}
+iframe{width:390px;height:844px;border:0;transform:scale(var(--k));transform-origin:0 0;display:block}
+h2{font-size:25px;font-weight:680;line-height:1.2;margin:24px 0 4px}
+dl{margin:12px 0}dt{font-weight:650}dd{margin-bottom:8px;color:#5B4350}
+article a{color:inherit;font-weight:650;display:inline-block;padding:8px 0;text-underline-offset:4px}
+.talk{max-width:1440px;margin:auto;padding:8px 32px 64px}
+.talk ul{margin:8px 0 0 20px;max-width:70ch}.talk li{margin-bottom:6px}
+@media(max-width:1180px){.row{grid-template-columns:repeat(2,var(--w));justify-content:space-evenly}}
+@media(max-width:720px){.row{grid-template-columns:var(--w);justify-content:center;padding:24px 16px}header,.talk{padding-left:20px;padding-right:20px}h1{font-size:32px}.bar{position:static}.bar>div{padding:12px 20px}}
+</style>
+</head>
+<body>
+<header><h1>AURA Home, six designs in raspberry</h1>
+<p>All six phones work: tap days, questions, health areas and Check in. The buttons below change all six together, so you compare the same moment.</p></header>
+<div class="bar"><div><div class="set" id="s" role="group" aria-label="Situation"></div><div class="set" id="l" role="group" aria-label="Language"></div><div class="set" id="d" role="group" aria-label="Theme"></div></div></div>
+<div class="row"><article>
+<div class="shell"><iframe src="1-ring.html?embed" title="1. The ring, clickable"></iframe></div>
+<h2>1. The ring</h2><p>One clean circle for the month, with her day in the middle.</p>
+<dl><dt>Good at</dt><dd>Closest to the design the team liked. The whole cycle at a glance.</dd><dt>Watch out</dt><dd>A ring is common in cycle apps, so it stands out less.</dd></dl>
+<a href="1-ring.html">Open 1 full size</a>
+</article><article>
+<div class="shell"><iframe src="2-question.html?embed" title="2. The question, clickable"></iframe></div>
+<h2>2. The question</h2><p>Home asks today’s first question. She answers without opening anything.</p>
+<dl><dt>Good at</dt><dd>The fastest way to log.</dd><dt>Watch out</dt><dd>The cycle takes second place, and the question changes every time she answers.</dd></dl>
+<a href="2-question.html">Open 2 full size</a>
+</article><article>
+<div class="shell"><iframe src="3-number.html?embed" title="3. The big number, clickable"></iframe></div>
+<h2>3. The big number</h2><p>A full raspberry screen with one huge day number and a bar for every day.</p>
+<dl><dt>Good at</dt><dd>The boldest look. Readable from far away.</dd><dt>Watch out</dt><dd>Strong colour on the whole screen every day may feel heavy.</dd></dl>
+<a href="3-number.html">Open 3 full size</a>
+</article><article>
+<div class="shell"><iframe src="4-week.html?embed" title="4. The week, clickable"></iframe></div>
+<h2>4. The week</h2><p>Seven days on top, and one raspberry card about the chosen day.</p>
+<dl><dt>Good at</dt><dd>Real dates, easy to understand the first time. Calm and light.</dd><dt>Watch out</dt><dd>Shows only one week. The full month stays in the Cycle tab.</dd></dl>
+<a href="4-week.html">Open 4 full size</a>
+</article><article>
+<div class="shell"><iframe src="5-checklist.html?embed" title="5. The checklist, clickable"></iframe></div>
+<h2>5. The checklist</h2><p>Each health area is a line that turns raspberry when she logs it.</p>
+<dl><dt>Good at</dt><dd>She sees right away what is still left today.</dd><dt>Watch out</dt><dd>The cycle is small. It fits five areas; someone who tracks more needs a longer list.</dd></dl>
+<a href="5-checklist.html">Open 5 full size</a>
+</article><article>
+<div class="shell"><iframe src="6-dome.html?embed" title="6. The dome, clickable"></iframe></div>
+<h2>6. The dome</h2><p>A raspberry half circle with the 28 days along its curved edge.</p>
+<dl><dt>Good at</dt><dd>Keeps a round shape, with a softer and lighter page below.</dd><dt>Watch out</dt><dd>The days on the edge are small. Dragging is easier than tapping one.</dd></dl>
+<a href="6-dome.html">Open 6 full size</a>
+</article></div>
+<section class="talk"><h2>Questions for the team</h2>
+<ul>
+<li>Which one would you open every evening? Why?</li>
+<li>What should she see first: her cycle, this week, today’s question, or her health areas?</li>
+<li>Look at “Needs care today”. Is the urgent card clear enough?</li>
+<li>Look at Tamil and Malayalam. Is anything hard to read?</li>
+<li>Would you take one part of a design into another? For example, the week on top of the question.</li>
+</ul>
+<p style="margin-top:14px;max-width:70ch;color:#5B4350">These are mock-ups with example data. Cycle phases are estimates. The health questions and the urgent card are in English only for now.</p></section>
+<script>
+const v={state:'day',lang:'en',dark:false};
+const G={s:['state',{day:'Ordinary day',period:'Period day',urgent:'Needs care today',first:'First day'}],l:['lang',{en:'English',hi:'हिन्दी',ta:'தமிழ்',te:'తెలుగు',kn:'ಕನ್ನಡ',ml:'മലയാളം'}],d:['dark',{light:'Light',dark:'Dark'}]};
+const frames=[...document.querySelectorAll('iframe')];
+const send=f=>f.contentWindow.postMessage({aura:1,...v},'*');
+function bar(){for(const [id,[key,list]] of Object.entries(G)){const el=document.getElementById(id);el.innerHTML='';for(const [k,label] of Object.entries(list)){const b=document.createElement('button');b.textContent=label;const on=key==='dark'?v.dark===(k==='dark'):v[key]===k;b.setAttribute('aria-pressed',String(on));b.onclick=()=>{v[key]=key==='dark'?k==='dark':k;bar();frames.forEach(send)};el.append(b)}}}
+addEventListener('message',e=>{if(e.data&&e.data.auraReady)frames.filter(f=>f.contentWindow===e.source).forEach(send)});
+bar();
+</script>
+</body>
+</html>

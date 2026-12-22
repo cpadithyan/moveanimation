@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AURA Home: 5. The checklist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,100..800&family=Anek+Devanagari:wdth,wght@75..125,100..800&family=Anek+Tamil:wdth,wght@75..125,100..800&family=Anek+Telugu:wdth,wght@75..125,100..800&family=Anek+Kannada:wdth,wght@75..125,100..800&family=Anek+Malayalam:wdth,wght@75..125,100..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.hero{background:var(--blush);color:var(--ink);padding-bottom:18px}
+.hero .hi{color:var(--soft)}.hero .face{background:var(--berry);color:var(--on)}
+.cyc{display:flex;gap:14px;align-items:center;margin-top:20px}
+.cyc .num{font-size:60px;font-weight:650;line-height:.8;letter-spacing:-.05em;color:var(--strong);padding-top:5px;font-variant-numeric:lining-nums}
+.hero .say .a{font-size:19px}.hero .say .b,.hero .say .c{color:var(--soft)}
+.safety{font-size:14px;line-height:1.4;color:var(--soft);margin-top:10px}
+.left{font-size:26px;font-weight:650;line-height:1.2;margin:22px 0 0}
+.list{background:var(--blush)}
+.item{display:flex;align-items:center;gap:16px;width:100%;min-height:74px;padding:12px 20px;border-top:1px solid var(--line);font-size:21px;font-weight:600;line-height:1.2;transition:background .25s,color .25s}
+.item span{flex:1}.item small{display:block;font-size:14px;font-weight:450;color:var(--soft);margin-top:2px}
+.item svg{flex:none}
+.item.ok{background:var(--berry);color:var(--on);border-color:#94345E}.item.ok small{color:var(--on-soft)}
+.foot{padding:4px 20px 14px;border-top:1px solid var(--line);background:var(--blush)}
+</style>
+</head>
+<body>
+<main class="phone" id="phone"></main>
+<aside class="bench">
+  <h1>5. The checklist</h1>
+  <p>Tap a health area to log it. The page turns raspberry as she goes.</p>
+  <fieldset><legend>Situation</legend><div class="opts" id="o-state"></div></fieldset>
+  <fieldset><legend>Language</legend><div class="opts" id="o-lang"></div></fieldset>
+  <fieldset><legend>Theme</legend><div class="opts" id="o-theme"></div></fieldset>
+  <p><a href="index.html" style="color:inherit">Compare all six designs</a></p>
+</aside>
+<script src="core.js"></script>
+<script>
+function draw(){
+  const s=status(),n=P5.filter(k=>areaDone[k]).length,l=5-n;done=n===5;
+  mount(`<section class="hero">${topBar()}<div class="cyc">${today()?`<p class="num" role="img" aria-label="${t('cycle.dayLabel')} ${today()}">${today()}</p>`:''}<div class="say"><p class="a">${s.a}</p><p class="b">${s.b}</p></div></div>${s.c?`<p class="safety">${s.c}</p>`:''}
+   <p class="left" aria-live="polite">${done?t('addLog.done'):t('home.todaysCheckin')}</p></section>
+  <div class="list">${P5.map(k=>`<button class="item${areaDone[k]?' ok':''}" data-k="${k}" aria-pressed="${!!areaDone[k]}"><span>${t('area.'+k)}<small>${areaDone[k]?t('addLog.done'):t('home.notLogged')}</small></span><svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">${areaDone[k]?'<circle cx="17" cy="17" r="16" fill="#FFF1F5"/><path d="M10 17.500l5 5 9.500-11" stroke="#7E1A45" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/>':'<circle cx="17" cy="17" r="15" stroke="var(--strong)" stroke-width="2"/>'}</svg></button>`).join('')}</div>
+  <div class="foot"><button class="go solid" id="go"><b>${done?t('home.addMore'):t('addLog.full')}</b><span>${done?t('addLog.done'):t('home.takesAMinute')}</span></button>${also()}</div>
+  ${helpPair()}${extras()}`);
+  document.querySelectorAll('.item').forEach(b=>b.onclick=()=>{const k=b.dataset.k;areaDone[k]=!areaDone[k];draw();document.querySelector(`[data-k="${k}"]`).focus({preventScroll:true})});
+  $('go').onclick=()=>{P5.forEach(k=>areaDone[k]=true);draw()};
+}
+bench();draw();
+</script>
+<script src="embed.js"></script>
+</body>
+</html>

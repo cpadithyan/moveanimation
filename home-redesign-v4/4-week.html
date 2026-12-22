@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AURA Home: 4. The week</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,100..800&family=Anek+Devanagari:wdth,wght@75..125,100..800&family=Anek+Tamil:wdth,wght@75..125,100..800&family=Anek+Telugu:wdth,wght@75..125,100..800&family=Anek+Kannada:wdth,wght@75..125,100..800&family=Anek+Malayalam:wdth,wght@75..125,100..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.hero{background:none;color:var(--ink);padding-bottom:22px}
+.hero .hi{color:var(--soft)}.hero .face{background:var(--berry);color:var(--on)}
+.seven{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:20px -8px 0}
+.seven button{display:flex;flex-direction:column;align-items:center;gap:5px;min-height:92px;padding:11px 0 0;border-radius:16px;text-align:center}
+.seven .w{font-size:14px;color:var(--soft);line-height:1.2}
+.seven .n{font-size:23px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.seven svg{margin-top:1px}
+.seven .on{background:var(--berry);color:var(--on);border-radius:16px 16px 0 0;min-height:104px}
+.seven .on .w{color:var(--on-soft)}
+.panel{background:var(--berry);color:var(--on);border-radius:22px;padding:20px 20px 12px;margin:0 -8px}
+.panel .cd{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.panel .num{font-size:84px;line-height:.8;font-weight:650;letter-spacing:-.05em;font-variant-numeric:lining-nums;padding-top:6px}
+.panel .cd p:last-child{font-size:17px;font-weight:600;line-height:1.3}.panel .cd small{display:block;font-size:15px;font-weight:450;color:var(--on-soft)}
+.panel .say{min-height:100px}
+.phone:lang(ta) .panel .say{min-height:138px}.phone:lang(ml) .panel .say{min-height:120px}
+</style>
+</head>
+<body>
+<main class="phone" id="phone"></main>
+<aside class="bench">
+  <h1>4. The week</h1>
+  <p>Tap a day at the top. The raspberry card tells what is known about it.</p>
+  <fieldset><legend>Situation</legend><div class="opts" id="o-state"></div></fieldset>
+  <fieldset><legend>Language</legend><div class="opts" id="o-lang"></div></fieldset>
+  <fieldset><legend>Theme</legend><div class="opts" id="o-theme"></div></fieldset>
+  <p><a href="index.html" style="color:inherit">Compare all six designs</a></p>
+</aside>
+<script src="core.js"></script>
+<script>
+function week(){
+  const T=today();return [-3,-2,-1,0,1,2,3].map(o=>{const dt=new Date(NOW);dt.setDate(dt.getDate()+o);const d=T?T+o:null,on=(sel?sel-T:0)===o,known=d>=1;
+    const mark=o<0||(o===0&&done)?(known&&logged(d)?'<path d="M4 4h10" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>':'<circle cx="9" cy="4" r="2" fill="currentColor" opacity=".45"/>'):o===0?'<circle cx="9" cy="4" r="3" stroke="currentColor" stroke-width="1.600"/>':'';
+    return `<button class="${on?'on':''}" ${known?`data-d="${d}"`:''} aria-pressed="${on}" aria-label="${fmt(dt,{weekday:'long',day:'numeric',month:'long'})}"><span class="w">${fmt(dt,{weekday:lang==='en'?'short':'narrow'})}</span><span class="n">${dt.getDate()}</span><svg width="18" height="8" fill="none" aria-hidden="true">${mark}</svg></button>`}).join('');
+}
+function draw(){
+  const d=cur();
+  mount(`<section class="hero">${topBar()}<div class="seven">${week()}</div><div class="panel">${d?`<div class="cd"><p class="num">${d}</p><p>${t('cycle.dayLabel')}<small>${phaseText(d)}</small></p></div>`:''}${say({...dayInfo(),p:''})}${goBtn()}${also()}</div></section>${helpPair()}${areaRows()}${extras()}`);
+  wireCommon();document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const k=b.dataset.d;choose(+k);document.querySelector(`[data-d="${k}"]`).focus({preventScroll:true})});
+}
+bench();draw();
+</script>
+<script src="embed.js"></script>
+</body>
+</html>

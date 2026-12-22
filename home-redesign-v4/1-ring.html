@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AURA Home: 1. The ring</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,100..800&family=Anek+Devanagari:wdth,wght@75..125,100..800&family=Anek+Tamil:wdth,wght@75..125,100..800&family=Anek+Telugu:wdth,wght@75..125,100..800&family=Anek+Kannada:wdth,wght@75..125,100..800&family=Anek+Malayalam:wdth,wght@75..125,100..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.wheel{position:relative;width:316px;max-width:100%;aspect-ratio:1;margin:10px auto 0;border-radius:50%}
+.wheel svg{display:block;width:100%;height:100%;overflow:visible}
+.mid{position:absolute;inset:20%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.mid .lab{font-size:16px;line-height:1.2;color:var(--on-soft)}
+.mid .num{font-size:104px;line-height:.84;font-weight:600;font-stretch:108%;letter-spacing:-.04em;margin:8px 0 6px;font-variant-numeric:lining-nums}
+.mid .ph{font-size:17px;font-weight:600;line-height:1.2}
+.mid.none .lab{font-size:22px;font-weight:600;color:var(--on)}
+.hero .say{margin-top:14px;min-height:100px}
+</style>
+</head>
+<body>
+<main class="phone" id="phone"></main>
+<aside class="bench">
+  <h1>1. The ring</h1>
+  <p>Tap or drag around the ring to look at any day. Tap Check in to log today.</p>
+  <fieldset><legend>Situation</legend><div class="opts" id="o-state"></div></fieldset>
+  <fieldset><legend>Language</legend><div class="opts" id="o-lang"></div></fieldset>
+  <fieldset><legend>Theme</legend><div class="opts" id="o-theme"></div></fieldset>
+  <p><a href="index.html" style="color:inherit">Compare all six designs</a></p>
+</aside>
+<script src="core.js"></script>
+<script>
+const SLOT=360/LEN,C=160,R=140,midA=d=>(d-.5)*SLOT;
+const xy=(a,r=R)=>[C+r*Math.sin(a*Math.PI/180),C-r*Math.cos(a*Math.PI/180)].map(n=>+n.toFixed(1));
+const arc=(a,b,r=R)=>{const [x1,y1]=xy(a,r),[x2,y2]=xy(b,r);return `M${x1} ${y1}A${r} ${r} 0 ${b-a>180?1:0} 1 ${x2} ${y2}`};
+function ring(){
+  const T=today();if(!T)return `<svg viewBox="0 0 320 320" fill="none" aria-hidden="true"><circle cx="160" cy="160" r="${R}" stroke="var(--on-soft)" stroke-width="12" opacity=".3"/></svg>`;
+  let o='';
+  for(const [k,f,l] of PH){const a=(f-1)*SLOT+3.6,b=l*SLOT-3.6,u=Math.min(b,midA(T));
+    o+=`<path d="${arc(a,b)}" stroke="var(--${k})" stroke-width="12" stroke-linecap="round" opacity=".3"/>`;
+    if(u>a)o+=`<path d="${arc(a,u)}" stroke="var(--${k})" stroke-width="12" stroke-linecap="round"/>`}
+  for(let d=1;d<=T;d++)if(d<T||done){const [x,y]=xy(midA(d),R-19);o+=logged(d)?`<path d="${arc(midA(d)-1.9,midA(d)+1.9,R-19)}" stroke="var(--on)" stroke-width="4" stroke-linecap="round"/>`:`<circle cx="${x}" cy="${y}" r="1.600" fill="var(--on-soft)"/>`}
+  if(sel){const [x,y]=xy(midA(sel));o+=`<circle cx="${x}" cy="${y}" r="13" fill="var(--berry)" stroke="#fff" stroke-width="3"/>`}
+  const [x,y]=xy(midA(T));
+  o+=`<circle cx="${x}" cy="${y}" r="17" fill="#fff" stroke="var(--berry)" stroke-width="5"/>`+(done?`<path d="M${x-5.5} ${y+.5}l4 4 7-8.500" stroke="#7E1A45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`:'');
+  return `<svg viewBox="0 0 320 320" fill="none" aria-hidden="true">${o}</svg>`;
+}
+function draw(){
+  mount(`<section class="hero">${topBar()}<div class="wheel" id="days" ${slider()}>${ring()}${today()?`<div class="mid"><p class="lab">${t('cycle.dayLabel')}</p><p class="num">${cur()}</p><p class="ph">${phaseText(cur())}</p></div>`:`<div class="mid none"><p class="lab">${t('cycle.yourCycle')}</p></div>`}</div>
+  ${say(shortInfo())}${goBtn()}${also()}</section>${helpPair()}${areaRows()}${extras()}`);
+  wireCommon();wireDays((x,y)=>{x-=.5;y-=.5;if(Math.hypot(x,y)<.3)return;return clampDay(Math.floor(((Math.atan2(x,-y)*180/Math.PI+360)%360)/SLOT)+1)});
+}
+bench();draw();
+</script>
+<script src="embed.js"></script>
+</body>
+</html>
