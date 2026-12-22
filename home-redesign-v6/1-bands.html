@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AURA Home v6: 1. The bands</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,100..800&family=Anek+Devanagari:wdth,wght@75..125,100..800&family=Anek+Tamil:wdth,wght@75..125,100..800&family=Anek+Telugu:wdth,wght@75..125,100..800&family=Anek+Kannada:wdth,wght@75..125,100..800&family=Anek+Malayalam:wdth,wght@75..125,100..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--berry:#241338;--on:#FFFFFF;--on-soft:#D3C6E2;--deep:#241338;--deep-soft:#5A4A6E;--page:#FBFAFD;--ink:#241338;--soft:#5F5270;--line:#E3DDEB;--hole:#BDB2CB;--strong:#6A3FC0;--blush:#F0EBF8;--urgent:#B3261E;
+  --menstrual:#FF8080;--follicular:#FFCB45;--ovulation:#74D39A;--luteal:#B3A1FA}
+.dark{--berry:#EDE6F7;--on:#241338;--on-soft:#54456A;--page:#15101D;--ink:#F3EEF9;--soft:#B7ABC6;--line:#352A45;--hole:#6B5E7D;--strong:#B99CFF;--blush:#241B32;--urgent:#FF9A92}
+.hero{background:none;color:var(--ink);padding:0 0 18px}
+.hero .hi{color:var(--soft)}.hero .face{background:var(--berry);color:var(--on)}
+.hero .top{padding:46px 20px 0}
+.bands{margin-top:16px}
+.band{display:block;width:100%;background:var(--c);color:#241338;padding:13px 20px 36px;margin-bottom:-24px;border-radius:24px 24px 0 0;position:relative}
+.band:last-child{margin-bottom:0;padding-bottom:14px}
+.band .h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.band .h b{font-size:20px;font-weight:650;line-height:1.3}
+.band .h span{font-size:15px;font-weight:500;white-space:nowrap}
+.phone:lang(ml) .band.open .h b{font-size:24px}
+.band.open{padding-top:18px}.band.open .h b{font-size:27px;font-weight:700;font-stretch:108%;line-height:1.15}
+.band .cd{display:flex;align-items:flex-end;gap:14px;margin-top:6px}
+.band .num{font-size:116px;line-height:.8;font-weight:700;letter-spacing:-.05em;font-variant-numeric:lining-nums;padding-top:14px;margin-left:-5px}
+.band .lab{font-size:16px;font-weight:600;line-height:1.2;padding-bottom:2px}
+.band .days{margin:12px 0 6px}.band .days svg{display:block;width:100%;height:46px}
+.hero .band .say{min-height:100px}.hero .band .say .b,.hero .band .say .c{color:#241338}
+.phone:lang(ta) .band .say{min-height:120px}
+.foot{padding:0 20px}.est{color:var(--soft)}
+.idle{padding:16px 20px 0}.hero .idle .b{color:var(--soft)}
+</style>
+</head>
+<body>
+<main class="phone" id="phone"></main>
+<aside class="bench">
+  <h1>1. The bands</h1>
+  <p>Tap a band to open that phase. Tap or drag along the days inside it.</p>
+  <fieldset><legend>Situation</legend><div class="opts" id="o-state"></div></fieldset>
+  <fieldset><legend>Language</legend><div class="opts" id="o-lang"></div></fieldset>
+  <fieldset><legend>Theme</legend><div class="opts" id="o-theme"></div></fieldset>
+  <p><a href="index.html" style="color:inherit">Compare all six designs, version 6</a></p>
+</aside>
+<script src="core.js"></script>
+<script>
+function days(f,l){
+  const T=today(),n=l-f+1,w=350/n,bw=Math.min(w-5,30);let o='';
+  for(let d=f;d<=l;d++){const x=(d-f+.5)*w,on=d===cur();
+    if(d===T)o+=`<circle cx="${x}" cy="19" r="15" fill="#241338"/>${done?tick(x,19,'#fff',1.05):`<circle cx="${x}" cy="19" r="4.500" fill="#fff"/>`}`;
+    else if(d<T&&logged(d))o+=`<rect x="${x-bw/2}" y="8" width="${bw}" height="22" rx="7" fill="#241338"/>`;
+    else o+=`<rect x="${x-bw/2+1}" y="9" width="${bw-2}" height="20" rx="6" stroke="#241338" stroke-width="2" ${d<T?'stroke-dasharray="3 3"':'opacity=".45"'}/>`;
+    if(on)o+=`<rect x="${x-9}" y="39" width="18" height="4" rx="2" fill="#241338"/>`}
+  return `<svg viewBox="0 0 350 46" fill="none" aria-hidden="true">${o}</svg>`;
+}
+function draw(){
+  const d=cur(),T=today();let open=null;
+  const bands=PH.map(([k,f,l])=>{const h=`<span class="h"><b>${t('phase.'+k)}</b>${T?`<span>${t('phase.day',{day:f+'–'+l})}</span>`:''}</span>`;
+    if(!T)return `<div class="band" style="--c:var(--${k})">${h}</div>`;
+    if(phase(d)!==k)return `<button class="band" style="--c:var(--${k})" data-p="${T>=f&&T<=l?T:f}">${h}</button>`;
+    open=[f,l];
+    return `<div class="band open" style="--c:var(--${k})" data-p="${d}">${h}<div class="cd"><p class="num">${d}</p><p class="lab">${t('cycle.dayLabel')}</p></div><div class="days" id="days" ${slider()}>${days(f,l)}</div>${say(shortInfo())}</div>`}).join('');
+  mount(`<section class="hero">${topBar()}<div class="bands">${bands}</div>${T?'':`<div class="idle">${say(shortInfo())}</div>`}<div class="foot">${goBtn().replace('class="go"','class="go solid"')}${also()}${T?`<p class="est">${t('phase.fromYours')}</p>`:''}</div></section>${helpPair()}${areaRows()}${extras()}`);
+  wireCommon();if(open)wireDays(x=>Math.max(open[0],Math.min(open[1],open[0]+Math.floor(x*(open[1]-open[0]+1)))));
+}
+bench();draw();
+</script>
+<script src="embed.js"></script>
+</body>
+</html>

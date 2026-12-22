@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AURA Home v6: 3. The countdown</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,100..800&family=Anek+Devanagari:wdth,wght@75..125,100..800&family=Anek+Tamil:wdth,wght@75..125,100..800&family=Anek+Telugu:wdth,wght@75..125,100..800&family=Anek+Kannada:wdth,wght@75..125,100..800&family=Anek+Malayalam:wdth,wght@75..125,100..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--berry:#07595C;--on:#F1FFFC;--on-soft:#B5E0DB;--deep:#064245;--deep-soft:#3E6E6F;--page:#F6FBFA;--ink:#0B2F31;--soft:#4B6A6B;--line:#D5E5E3;--hole:#A6C4C1;--strong:#0B7A7C;--blush:#E2F2F0;--urgent:#B3261E;
+  --menstrual:#FF9478;--follicular:#FFD777;--ovulation:#FFFFFF;--luteal:#A9CBFF;--pill:#F1FFFC;--pill-on:#064245}
+.dark{--berry:#063A3D;--page:#0D1A1B;--ink:#E9F6F4;--soft:#9DBBB9;--line:#21393A;--hole:#4C6A6A;--strong:#5CCDC5;--blush:#142A2B;--urgent:#FF9A92}
+.now1{--menstrual:#E0573A;--follicular:#D99A1C;--ovulation:#07595C;--luteal:#3F74C9}
+.when{display:flex;align-items:flex-end;gap:14px;margin-top:0}
+.lead{font-size:19px;font-weight:600;line-height:1.3;margin-top:18px}
+.bigd{font-size:188px;line-height:.76;font-weight:750;font-stretch:84%;letter-spacing:-.05em;font-variant-numeric:lining-nums;padding-top:4px;margin-left:-7px}
+.mon{font-size:36px;font-weight:650;line-height:1.05;min-width:0}
+.mon small{display:block;font-size:17px;font-weight:500;line-height:1.3;color:var(--on-soft);margin-top:6px}
+.phone:lang(ml) .mon,.phone:lang(ta) .mon{font-size:30px;font-stretch:84%}
+.empty{font-size:52px;line-height:1.02;font-weight:700;font-stretch:90%;margin:30px 0 16px}
+.bar{margin-top:20px}.bar svg{display:block;width:100%;height:62px}
+.row2{display:flex;align-items:baseline;gap:8px;font-size:17px;margin:4px 0 8px}
+.row2 .num{font-size:26px;font-weight:700;line-height:1.1;order:2;font-variant-numeric:lining-nums}
+.phs.four{margin:0 -8px}
+.hero .say{margin-top:14px;min-height:100px}
+</style>
+</head>
+<body>
+<main class="phone" id="phone"></main>
+<aside class="bench">
+  <h1>3. The countdown</h1>
+  <p>Tap a phase or a place on the bar to see its date. Tap Today to come back.</p>
+  <fieldset><legend>Situation</legend><div class="opts" id="o-state"></div></fieldset>
+  <fieldset><legend>Language</legend><div class="opts" id="o-lang"></div></fieldset>
+  <fieldset><legend>Theme</legend><div class="opts" id="o-theme"></div></fieldset>
+  <p><a href="index.html" style="color:inherit">Compare all six designs, version 6</a></p>
+</aside>
+<script src="core.js"></script>
+<script>
+function bar(){
+  const T=today(),W=12.5;let o='';
+  for(const [k,f,l] of PH){const x=(f-1)*W+1.5,w=(l-f+1)*W-3,id='c'+k;
+    o+=`<clipPath id="${id}"><rect x="${x}" y="14" width="${w}" height="36" rx="9"/></clipPath><g clip-path="url(#${id})"><rect x="${x}" y="14" width="${w}" height="36" fill="var(--${k})" opacity="${T?.34:.5}"/>${T?`<rect x="0" y="14" width="${(T-.5)*W}" height="36" fill="var(--${k})"/>`:''}</g>`}
+  if(T){for(let d=1;d<T;d++)if(logged(d))o+=`<circle cx="${(d-.5)*W}" cy="32" r="2.600" fill="#064245"/>`;
+    const x=(T-.5)*W;o+=`<rect x="${x-8}" y="5" width="16" height="54" rx="8" fill="#fff" stroke="var(--berry)" stroke-width="4"/>${done?tick(x,32,'#07595C',.72):`<circle cx="${x}" cy="32" r="3" fill="#07595C"/>`}`;
+    if(sel){const s=(sel-.5)*W;o+=`<rect x="${s-5.500}" y="8" width="11" height="48" rx="5.500" stroke="#fff" stroke-width="2.500"/>`}}
+  return `<svg viewBox="0 0 350 62" fill="none" aria-hidden="true">${o}</svg>`;
+}
+function draw(){
+  const T=today(),d=cur(),dt=T&&dayDate(sel??LEN+1);
+  mount(`<section class="hero">${topBar()}${T?`<p class="lead">${sel?t('phase.day',{day:sel}):t('cycle.nextPeriod')}</p><div class="when"><p class="bigd">${dt.getDate()}</p><p class="mon">${fmt(dt,{month:'long'})}<small>${sel?(sel<T?(logged(sel)?t('home.legendLogged'):t('home.notLogged')):t('phase.inDays',{days:sel-T})):t('phase.aboutDays',{days:LEN+1-T})}</small></p></div>`:`<p class="empty">${t('cycle.yourCycle')}</p>`}
+  <div class="bar" id="days" ${slider()}>${bar()}</div>${T?`<p class="row2">${t('cycle.dayLabel')} <b class="num">${d}</b></p>`:''}${phases('four')}${say(sel?{...dayInfo(),p:'',a:phaseText(sel),b:sel<T?'':dayInfo().b}:shortInfo())}${goBtn()}${also()}</section>${helpPair()}${areaRows()}${extras()}`);
+  wireCommon();wireDays(x=>clampDay(Math.floor(x*28)+1));
+}
+bench();draw();
+</script>
+<script src="embed.js"></script>
+</body>
+</html>

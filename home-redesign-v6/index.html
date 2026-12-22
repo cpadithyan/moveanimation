@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AURA Home, version 6: new colours, new designs</title>
+<script>/* a web address without the last / would break the links below */if(location.protocol!=='file:'&&!/(\/|\.html)$/.test(location.pathname)&&!/\/index$/.test(location.pathname))location.replace(location.pathname+'/')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,100..800&family=Anek+Devanagari&family=Anek+Tamil&family=Anek+Telugu&family=Anek+Kannada&family=Anek+Malayalam&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--w:351px;--k:.9}
+body{font-family:"Anek Latin","Anek Devanagari","Anek Tamil","Anek Telugu","Anek Kannada","Anek Malayalam",system-ui,sans-serif;font-size:17px;line-height:1.45;color:#1C1B22;background:#DEDEE2}
+button{font:inherit;border:0;cursor:pointer}
+:focus-visible{outline:3px solid #1C1B22;outline-offset:3px}
+header{padding:36px 32px 0;max-width:1440px;margin:auto}
+h1{font-size:40px;line-height:1.08;font-weight:700;font-stretch:108%;letter-spacing:-.01em}
+header p{margin-top:8px;max-width:64ch}
+.bar{position:sticky;top:0;z-index:2;background:#DEDEE2;border-bottom:1px solid #C3C3CA;margin-top:20px}
+.bar>div{max-width:1440px;margin:auto;padding:12px 32px;display:flex;flex-wrap:wrap;gap:10px 28px}
+.set{display:flex;flex-wrap:wrap;gap:6px}
+.set button{background:#fff;color:inherit;border-radius:8px;min-height:40px;padding:6px 13px;font-size:16px}
+.set button[aria-pressed=true]{background:#1C1B22;color:#fff}
+.row{display:grid;grid-template-columns:repeat(3,var(--w));justify-content:space-evenly;gap:56px 24px;max-width:1440px;margin:auto;padding:32px}
+.shell{width:var(--w);height:calc(844px*var(--k));border-radius:34px;overflow:hidden;outline:7px solid #17131A;background:#fff}
+iframe{width:390px;height:844px;border:0;transform:scale(var(--k));transform-origin:0 0;display:block}
+h2{font-size:25px;font-weight:680;line-height:1.2;margin:24px 0 4px}
+.col{font-weight:600}
+dl{margin:12px 0}dt{font-weight:650}dd{margin-bottom:8px;color:#4A4852}
+article a{color:inherit;font-weight:650;display:inline-block;padding:8px 0;text-underline-offset:4px}
+.talk{max-width:1440px;margin:auto;padding:8px 32px 64px}
+.talk ul{margin:8px 0 0 20px;max-width:70ch}.talk li{margin-bottom:6px}
+@media(max-width:1180px){.row{grid-template-columns:repeat(2,var(--w));justify-content:space-evenly}}
+@media(max-width:720px){.row{grid-template-columns:var(--w);justify-content:center;padding:24px 16px}header,.talk{padding-left:20px;padding-right:20px}h1{font-size:32px}.bar{position:static}.bar>div{padding:12px 20px}}
+</style>
+</head>
+<body>
+<header><h1>AURA Home, version 6: new colours, new designs</h1>
+<p>Six new designs, each in its own colours. All of them show Menstrual, Follicular, Ovulation and Luteal by name. All six phones work: tap phases, days and Check in. The buttons below change all six together, so you compare the same moment.</p></header>
+<div class="bar"><div><div class="set" id="s" role="group" aria-label="Situation"></div><div class="set" id="l" role="group" aria-label="Language"></div><div class="set" id="d" role="group" aria-label="Theme"></div></div></div>
+<div class="row"><article>
+<div class="shell"><iframe src="1-bands.html?embed" title="1. The bands, clickable"></iframe></div>
+<h2>1. The bands</h2><p class="col">Coral, yellow, green and violet</p><p>Four colour bands, one per phase. The phase of the day opens and shows her day.</p>
+<dl><dt>Good at</dt><dd>The phases are the page. Nobody has to learn how to read it.</dd><dt>Watch out</dt><dd>Four strong colours at once. The least calm of the six.</dd></dl>
+<a href="1-bands.html">Open 1 full size</a>
+</article><article>
+<div class="shell"><iframe src="2-moon.html?embed" title="2. The moon, clickable"></iframe></div>
+<h2>2. The moon</h2><p class="col">Midnight blue and pale gold</p><p>A large moon that grows and shrinks with her cycle, full around ovulation.</p>
+<dl><dt>Good at</dt><dd>Calm in the evening, when most people log. Each phase has its own moon.</dd><dt>Watch out</dt><dd>It is a picture only: the day does not follow the real moon. Some users may read it that way.</dd></dl>
+<a href="2-moon.html">Open 2 full size</a>
+</article><article>
+<div class="shell"><iframe src="3-countdown.html?embed" title="3. The countdown, clickable"></iframe></div>
+<h2>3. The countdown</h2><p class="col">Peacock teal</p><p>The date of the next period, as large as the screen allows.</p>
+<dl><dt>Good at</dt><dd>Answers the question people ask most.</dd><dt>Watch out</dt><dd>An estimate in very large type can look like a promise.</dd></dl>
+<a href="3-countdown.html">Open 3 full size</a>
+</article><article>
+<div class="shell"><iframe src="4-tiles.html?embed" title="4. The tiles, clickable"></iframe></div>
+<h2>4. The tiles</h2><p class="col">Tangerine and navy</p><p>Home as colour tiles: the day, Check in, the four phases, then the health areas.</p>
+<dl><dt>Good at</dt><dd>Everything is one tap. Easy to add or move a tile later.</dd><dt>Watch out</dt><dd>Many things ask for attention at the same time.</dd></dl>
+<a href="4-tiles.html">Open 4 full size</a>
+</article><article>
+<div class="shell"><iframe src="5-plant.html?embed" title="5. The plant, clickable"></iframe></div>
+<h2>5. The plant</h2><p class="col">Leaf green</p><p>One plant in four stages: seed, leaves, flower, fruit.</p>
+<dl><dt>Good at</dt><dd>Can be understood without reading. The friendliest of the six.</dd><dt>Watch out</dt><dd>A flower and fruit can remind people of pregnancy. Check this with users.</dd></dl>
+<a href="5-plant.html">Open 5 full size</a>
+</article><article>
+<div class="shell"><iframe src="6-quilt.html?embed" title="6. The quilt, clickable"></iframe></div>
+<h2>6. The quilt</h2><p class="col">Block-print blue</p><p>28 patches, one per day, with a printed pattern for each phase.</p>
+<dl><dt>Good at</dt><dd>Works without colour, because the patterns differ. The whole month is visible.</dd><dt>Watch out</dt><dd>Close to a calendar, which the team removed in an earlier round.</dd></dl>
+<a href="6-quilt.html">Open 6 full size</a>
+</article></div>
+<section class="talk"><h2>Questions for the team</h2>
+<ul>
+<li>Which one would you open every evening? Why?</li>
+<li>Do you see at once which phase she is in, and what comes next?</li>
+<li>Which colours feel like AURA? Raspberry (version 5) is still open. A design can also change colour.</li>
+<li>Look at “Needs care today”. Is the urgent card clear enough?</li>
+<li>Look at Tamil and Malayalam. Is anything hard to read?</li>
+</ul>
+<p style="margin-top:14px;max-width:70ch;color:#4A4852">These are mock-ups with example data. Cycle phases are estimates. The health questions and the urgent card are in English only for now.</p></section>
+<script>
+const v={state:'day',lang:'en',dark:false};
+const G={s:['state',{day:'Ordinary day',period:'Period day',urgent:'Needs care today',first:'First day'}],l:['lang',{en:'English',hi:'हिन्दी',ta:'தமிழ்',te:'తెలుగు',kn:'ಕನ್ನಡ',ml:'മലയാളം'}],d:['dark',{light:'Light',dark:'Dark'}]};
+const frames=[...document.querySelectorAll('iframe')];
+const send=f=>f.contentWindow.postMessage({aura:1,...v},'*');
+function bar(){for(const [id,[key,list]] of Object.entries(G)){const el=document.getElementById(id);el.innerHTML='';for(const [k,label] of Object.entries(list)){const b=document.createElement('button');b.textContent=label;const on=key==='dark'?v.dark===(k==='dark'):v[key]===k;b.setAttribute('aria-pressed',String(on));b.onclick=()=>{v[key]=key==='dark'?k==='dark':k;bar();frames.forEach(send)};el.append(b)}}}
+addEventListener('message',e=>{if(e.data&&e.data.auraReady)frames.filter(f=>f.contentWindow===e.source).forEach(send)});
+bar();
+</script>
+</body>
+</html>
