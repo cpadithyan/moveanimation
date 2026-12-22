@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>AURA Home: four directions</title>
+<title>AURA Home: three directions</title>
 <script>/* a web address without the last / would break the links below */if(location.protocol!=='file:'&&!/(\/|\.html)$/.test(location.pathname)&&!/\/index$/.test(location.pathname))location.replace(location.pathname+'/')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,100..800&family=Anek+Devanagari&family=Anek+Tamil&family=Anek+Telugu&family=Anek+Kannada&family=Anek+Malayalam&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--w:310px;--k:.79487}
+:root{--w:351px;--k:.9}
 body{font-family:"Anek Latin","Anek Devanagari","Anek Tamil","Anek Telugu","Anek Kannada","Anek Malayalam",system-ui,sans-serif;font-size:17px;line-height:1.45;color:#1E1A22;background:#E4E4E7}
 button{font:inherit;border:0;cursor:pointer}
 :focus-visible{outline:3px solid #1E1A22;outline-offset:3px}
@@ -23,7 +23,7 @@ header p{margin-top:8px;max-width:64ch}
 .set{display:flex;flex-wrap:wrap;gap:6px}
 .set button{background:#fff;color:inherit;border-radius:8px;min-height:40px;padding:6px 13px;font-size:16px}
 .set button[aria-pressed=true]{background:#1E1A22;color:#fff}
-.row{display:grid;grid-template-columns:repeat(4,var(--w));justify-content:space-between;gap:44px 24px;max-width:1440px;margin:auto;padding:32px}
+.row{display:grid;grid-template-columns:repeat(3,var(--w));justify-content:space-evenly;gap:44px 24px;max-width:1440px;margin:auto;padding:32px}
 .shell{width:var(--w);height:calc(844px*var(--k));border-radius:34px;overflow:hidden;outline:7px solid #17131A;background:#fff}
 iframe{width:390px;height:844px;border:0;transform:scale(var(--k));transform-origin:0 0;display:block}
 h2{font-size:25px;font-weight:680;line-height:1.2;margin:24px 0 4px}
@@ -31,39 +31,34 @@ dl{margin:12px 0}dt{font-weight:650}dd{margin-bottom:8px;color:#47424C}
 article a{color:inherit;font-weight:650;display:inline-block;padding:8px 0;text-underline-offset:4px}
 .talk{max-width:1440px;margin:auto;padding:8px 32px 64px}
 .talk ul{margin:8px 0 0 20px;max-width:70ch}.talk li{margin-bottom:6px}
-@media(max-width:1380px){.row{grid-template-columns:repeat(2,var(--w));justify-content:space-evenly}}
+@media(max-width:1180px){.row{grid-template-columns:repeat(2,var(--w));justify-content:space-evenly}}
 @media(max-width:720px){.row{grid-template-columns:var(--w);justify-content:center;padding:24px 16px}header,.talk{padding-left:20px;padding-right:20px}h1{font-size:32px}.bar{position:static}.bar>div{padding:12px 20px}}
 </style>
 </head>
 <body>
-<header><h1>AURA Home, four directions</h1>
-<p>All four phones work: tap days, questions, petals and Check in. The buttons below change all four together, so you compare the same moment.</p></header>
+<header><h1>AURA Home, three directions</h1>
+<p>All three phones work: tap days, questions, petals and Check in. The buttons below change all three together, so you compare the same moment.</p></header>
 <div class="bar"><div><div class="set" id="s" role="group" aria-label="Situation"></div><div class="set" id="l" role="group" aria-label="Language"></div><div class="set" id="d" role="group" aria-label="Theme"></div></div></div>
 <div class="row"><article>
 <div class="shell"><iframe src="a-stitch.html?embed" title="A. The stitch, clickable" loading="eager"></iframe></div>
-<h2>A. The stitch</h2><p>The cycle as one open ribbon in four phase colours, with a stitch for every day she logged. The white bead is today.</p>
-<dl><dt>Good at</dt><dd>She sees her cycle first, then one Check in button.</dd><dt>Watch out</dt><dd>The stitches need a short explanation the first time.</dd></dl>
+<h2>A. The stitch</h2><p>The cycle as Indian mirror work: her day in the mirror, and one stitched petal for each day of the month.</p>
+<dl><dt>Good at</dt><dd>She sees her cycle first, then one Check in button.</dd><dt>Watch out</dt><dd>Sewn, dotted and outlined petals need a short explanation the first time.</dd></dl>
 <a href="a-stitch.html">Open A full size</a>
 </article><article>
 <div class="shell"><iframe src="b-question.html?embed" title="B. The question, clickable" loading="eager"></iframe></div>
 <h2>B. The question</h2><p>Home asks today’s first question. She answers without opening anything.</p>
-<dl><dt>Good at</dt><dd>The fastest way to log. The largest text of the four.</dd><dt>Watch out</dt><dd>The cycle takes second place, and the question changes every time she answers.</dd></dl>
+<dl><dt>Good at</dt><dd>The fastest way to log. The largest text of the three.</dd><dt>Watch out</dt><dd>The cycle takes second place, and the question changes every time she answers.</dd></dl>
 <a href="b-question.html">Open B full size</a>
 </article><article>
-<div class="shell"><iframe src="c-calendar.html?embed" title="C. The wall calendar, clickable" loading="eager"></iframe></div>
-<h2>C. The wall calendar</h2><p>Five weeks at a glance, with period days circled in pen.</p>
-<dl><dt>Good at</dt><dd>Everyone can already read a calendar. The next period is visible.</dd><dt>Watch out</dt><dd>The busiest screen. It overlaps with the Cycle tab.</dd></dl>
-<a href="c-calendar.html">Open C full size</a>
-</article><article>
-<div class="shell"><iframe src="d-hibiscus.html?embed" title="D. The hibiscus, clickable" loading="eager"></iframe></div>
-<h2>D. The hibiscus</h2><p>One petal per health area. Each fills when she logs it.</p>
+<div class="shell"><iframe src="c-hibiscus.html?embed" title="C. The hibiscus, clickable" loading="eager"></iframe></div>
+<h2>C. The hibiscus</h2><p>One petal per health area. Each fills when she logs it.</p>
 <dl><dt>Good at</dt><dd>Logging one area or all of them happens right on Home.</dd><dt>Watch out</dt><dd>Fits five areas. Someone who tracks more needs another way to reach the rest.</dd></dl>
-<a href="d-hibiscus.html">Open D full size</a>
+<a href="c-hibiscus.html">Open C full size</a>
 </article></div>
 <section class="talk"><h2>Questions for the team</h2>
 <ul>
 <li>Which one would you open every evening? Why?</li>
-<li>What should she see first: her cycle, today’s question, the month, or her health areas?</li>
+<li>What should she see first: her cycle, today’s question, or her health areas?</li>
 <li>Look at “Needs care today”. Is the urgent card clear enough?</li>
 <li>Look at Tamil and Malayalam. Is anything hard to read?</li>
 <li>Would you take one part of a design into another? For example, the petals in place of the “Add a log” list.</li>

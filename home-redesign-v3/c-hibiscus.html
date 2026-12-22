@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AURA Home: D. The hibiscus</title>
+<title>AURA Home: C. The hibiscus</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,100..800&family=Anek+Devanagari:wdth,wght@75..125,100..800&family=Anek+Tamil:wdth,wght@75..125,100..800&family=Anek+Telugu:wdth,wght@75..125,100..800&family=Anek+Kannada:wdth,wght@75..125,100..800&family=Anek+Malayalam:wdth,wght@75..125,100..800&display=swap" rel="stylesheet">
@@ -17,7 +17,8 @@
 .petal{cursor:pointer;transition:fill .3s}
 .fill{transform-origin:0 0;animation:open .45s both cubic-bezier(.2,.8,.3,1.1)}
 @keyframes open{from{transform:scale(.25);opacity:.3}}
-.pl{position:absolute;width:112px;height:88px;margin:-44px 0 0 -56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;font-size:14.500px;font-weight:620;line-height:1.18;color:var(--on-pale);border-radius:40px;overflow-wrap:anywhere}
+.pl{position:absolute;width:112px;height:88px;margin:-44px 0 0 -56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;font-size:14.500px;font-weight:620;line-height:1.18;color:var(--on-pale);border-radius:40px}
+.phone:lang(ml) .pl,.phone:lang(ta) .pl{font-size:13px}
 .pl.full{color:#fff}
 .eye{position:absolute;left:50%;top:53.700%;width:96px;height:96px;margin:-48px 0 0 -48px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;pointer-events:none;border-radius:50%;background:var(--throat)}
 .eye b{font-size:46px;line-height:.9;font-weight:700;font-stretch:90%}.eye span{font-size:12.500px;line-height:1.1;max-width:78px}
@@ -33,12 +34,12 @@
 <body>
 <main class="phone" id="phone"></main>
 <aside class="bench">
-  <h1>D. The hibiscus</h1>
+  <h1>C. The hibiscus</h1>
   <p>Tap a petal to log that health area. Full check-in fills the whole flower.</p>
   <fieldset><legend>Situation</legend><div class="opts" id="o-state"></div></fieldset>
   <fieldset><legend>Language</legend><div class="opts" id="o-lang"></div></fieldset>
   <fieldset><legend>Theme</legend><div class="opts" id="o-theme"></div></fieldset>
-  <p><a href="index.html" style="color:inherit">Compare all four designs</a></p>
+  <p><a href="index.html" style="color:inherit">Compare the three designs</a></p>
 </aside>
 <script src="core.js"></script>
 <script>
