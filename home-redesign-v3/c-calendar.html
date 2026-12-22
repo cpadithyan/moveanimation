@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AURA Home: C. The wall calendar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,100..800&family=Anek+Devanagari:wdth,wght@75..125,100..800&family=Anek+Tamil:wdth,wght@75..125,100..800&family=Anek+Telugu:wdth,wght@75..125,100..800&family=Anek+Kannada:wdth,wght@75..125,100..800&family=Anek+Malayalam:wdth,wght@75..125,100..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--page:#FFFFFF;--ink:#17225A;--soft:#5A6288;--line:#DCE0EE;--strong:#17225A;--urgent:#B3261E;--red:#C8102E;--pen:#C8102E;--on-red:#FFFFFF;--mark:#CDEBA6;--on-mark:#17225A}
+.dark{--page:#0F1430;--ink:#EDEFFB;--soft:#A5ACD0;--line:#283060;--strong:#AEB9FF;--urgent:#FF9A94;--red:#8E0E22;--pen:#FF6B7F;--mark:#3F5E1E;--on-mark:#F4FBE9}
+.hero .top{color:var(--on-red);background:var(--red);padding:46px 20px 14px}
+.hero .face{background:#fff;color:#A00C24}
+.mon{background:var(--red);color:var(--on-red);padding:0 20px 14px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.mon b{font-size:46px;line-height:1.05;font-weight:750;font-stretch:78%;letter-spacing:-.01em}
+.mon span{font-size:17px;font-weight:600;text-align:end}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);padding:10px 12px 4px}
+.grid .wd{text-align:center;font-size:13px;color:var(--soft);padding:2px 0 6px;font-weight:550;overflow:hidden}
+.d{position:relative;height:54px;display:grid;place-items:center;text-align:center;font-size:27px;font-weight:600;font-stretch:80%;line-height:1;font-variant-numeric:tabular-nums}
+.d.out{color:var(--soft);font-weight:500}
+.d svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.d i{position:relative;font-style:normal}
+.d.ov{background:linear-gradient(var(--mark),var(--mark)) center/100% 32px no-repeat;color:var(--on-mark)}
+.d.now-d i{background:var(--strong);color:var(--page);border-radius:7px;min-width:38px;height:38px;display:grid;place-items:center}
+.d.sel::after{content:"";position:absolute;bottom:0;width:26px;height:3px;border-radius:2px;background:var(--ink)}
+.d small{position:absolute;top:1px;font-size:11px;font-weight:600;color:var(--soft);font-stretch:100%}
+.pen{stroke:var(--pen);stroke-width:2.6;fill:none;stroke-linecap:round}
+.tick{stroke:var(--strong);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.write{stroke-dasharray:170;animation:write .55s both ease-out}
+@keyframes write{from{stroke-dashoffset:170}}
+.tell{padding:12px 20px 20px}
+.tell .a{font-size:22px;font-weight:650;line-height:1.25}.tell .b{color:var(--soft);font-size:16px}.tell .c{font-size:14px;color:var(--soft);margin-top:6px;line-height:1.4}
+.two{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.two button{min-height:54px;padding:8px 20px;font-weight:650;font-size:18px;line-height:1.2;border-radius:6px;flex:1 1 auto;text-align:center}
+.two .main{background:var(--strong);color:var(--page)}.two .per{border:2px solid var(--pen);color:var(--pen)}
+.tab-a{display:grid;grid-template-columns:1fr repeat(7,20px);align-items:center;width:100%;min-height:58px;border-top:1px solid var(--line);padding:6px 0}
+.tab-a b{font-size:17px;font-weight:600;line-height:1.25;padding-inline-end:10px}
+.tab-a svg{width:20px;height:20px;overflow:visible}
+.tab-a .no{justify-self:center;width:4px;height:4px;border-radius:50%;background:var(--soft);opacity:.55}
+</style>
+</head>
+<body>
+<main class="phone" id="phone"></main>
+<aside class="bench">
+  <h1>C. The wall calendar</h1>
+  <p>Tap any day to see it. Tap Check in to tick today, or a health area to tick only that one.</p>
+  <fieldset><legend>Situation</legend><div class="opts" id="o-state"></div></fieldset>
+  <fieldset><legend>Language</legend><div class="opts" id="o-lang"></div></fieldset>
+  <fieldset><legend>Theme</legend><div class="opts" id="o-theme"></div></fieldset>
+  <p><a href="index.html" style="color:inherit">Compare all four designs</a></p>
+</aside>
+<script src="core.js"></script>
+<script>
+const CIRC=['M27 6C12 5 5 17 6 28c1 12 12 20 24 18 13-2 19-13 17-24C45 10 34 4 20 8','M30 5C16 4 6 13 6 26s10 21 22 21 21-9 20-22C47 12 38 6 25 7','M24 6C10 9 5 19 7 30c2 11 14 18 26 15 12-3 17-14 14-25C44 9 33 3 19 8'];
+const day0=()=>{const d=today()?dayDate(1):new Date(NOW);d.setDate(d.getDate()-(d.getDay()+6)%7);return d};
+const TICK='<svg viewBox="0 0 20 20" aria-hidden="true"><path class="tick" d="M4 11l4 4 8-10"/></svg>';
+function draw(){
+  const s0=day0(),s=status(),cells=[];let picked=null;
+  for(let i=0;i<35;i++){
+    const dt=new Date(s0);dt.setDate(s0.getDate()+i);
+    const off=Math.round((dt-NOW)/864e5),cd=today()?today()+off:0,isT=off===0;
+    const bleed=cd>=1&&cd<=PERIOD&&off<=0,next=cd>LEN&&cd<=LEN+PERIOD||(cd>=1&&cd<=PERIOD&&off>0),ov=cd>=13&&cd<=15;
+    const log=off<=0&&cd>0&&logged(cd);
+    const what=[fmt(dt,{day:'numeric',month:'long'}),bleed?t('cycle.legendPeriod'):next?t('cycle.nextPeriod'):cd>0&&cd<=LEN?phaseText(cd):'',off<0&&cd>0||isT?(log?t('home.legendLogged'):t('home.notLogged')):''].filter(Boolean);
+    if(sel===off)picked={what,ov};
+    const first=dt.getDate()===1;
+    cells.push(`<button class="d${isT?' now-d':''}${ov&&!isT?' ov':''}${cd<1&&off<0?' out':''}${(sel??0)===off?' sel':''}" data-off="${off}" aria-label="${what.join('. ')}"${isT?' aria-current="date"':''}>${first?`<small>${fmt(dt,{month:'short'})}</small>`:''}${bleed||next?`<svg viewBox="0 0 54 54" aria-hidden="true"><path class="pen${bleed&&fresh?' write':''}" style="animation-delay:${i*60}ms" ${next?'stroke-dasharray="3 6"':''} d="${CIRC[i%3]}"/></svg>`:''}<i>${dt.getDate()}</i>${log?`<svg viewBox="0 0 54 54" aria-hidden="true"><path class="tick${isT?' write':''}" d="M34 44l4 4 8-11"/></svg>`:''}</button>`);
+  }
+  const wd=[...Array(7)].map((_,i)=>{const d=new Date(s0);d.setDate(s0.getDate()+i);return `<span class="wd">${fmt(d,{weekday:lang==='en'?'short':'narrow'})}</span>`}).join('');
+  const tell=picked&&sel!==0&&sel!==null?`<p class="a">${picked.what[0]}</p><p class="b">${picked.what.slice(1).join(', ')||t('home.notLogged')}</p>${picked.ov?`<p class="c">${t('phase.notTest')}. ${t('phase.safety')}</p>`:''}`:`<p class="a">${s.a}</p><p class="b">${s.b}</p>${s.c?`<p class="c">${s.c}</p>`:''}`;
+  mount(`<section class="hero">${topBar()}<div class="mon"><b>${fmt(NOW,{month:'long'})}</b>${today()?`<span>${t('cycle.dayLabel')} ${today()}</span>`:''}</div>
+   <div class="grid">${wd}${cells.join('')}</div>
+   <div class="tell"><div aria-live="polite">${tell}</div><div class="two"><button class="main" id="go">${done?t('home.addMore'):t('home.checkIn')}</button><button class="per">${t('cycle.logPeriod')}</button></div></div></section>
+  ${helpPair()}
+  <section class="part"><h2>${t('home.yourAreas')}</h2>${AREAS.map(a=>`<button class="tab-a" data-area="${a[0]}" aria-label="${t('area.'+a[0])}. ${areaNote(a)}"><b>${t('area.'+a[0])}</b>${a[1].map((v,i)=>(i===6?areaDone[a[0]]:v&&state!=='first')?TICK:'<span class="no"></span>').join('')}</button>`).join('')}</section>${extras()}`);
+  document.querySelectorAll('.d').forEach(b=>b.onclick=()=>{const o=+b.dataset.off;sel=o===0?null:o;draw();document.querySelector(`[data-off="${o}"]`).focus({preventScroll:true})});
+  $('go').onclick=()=>{done=true;sel=null;draw()};
+  document.querySelectorAll('[data-area]').forEach(b=>b.onclick=()=>{areaDone[b.dataset.area]=!areaDone[b.dataset.area];draw()});
+}
+bench();draw();
+</script>
+<script src="embed.js"></script>
+</body>
+</html>

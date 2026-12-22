@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AURA Home: D. The hibiscus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,100..800&family=Anek+Devanagari:wdth,wght@75..125,100..800&family=Anek+Tamil:wdth,wght@75..125,100..800&family=Anek+Telugu:wdth,wght@75..125,100..800&family=Anek+Kannada:wdth,wght@75..125,100..800&family=Anek+Malayalam:wdth,wght@75..125,100..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--page:#EDF5E6;--ink:#14382A;--soft:#46654F;--line:#CADBC0;--strong:#14382A;--urgent:#B3261E;--petal:#D4195A;--pale:#F8CAD7;--on-pale:#14382A;--throat:#650B2C;--vein:#A50F43}
+.dark{--page:#0E2119;--ink:#E6F2DF;--soft:#A3BDA8;--line:#27402F;--strong:#BFE3B4;--urgent:#FF9F96;--petal:#D4195A;--pale:#3B2A35;--on-pale:#F6DCE5;--throat:#4B0821;--vein:#F07A9F}
+.hero{padding:0 20px 20px}
+.flower{position:relative;width:350px;max-width:100%;aspect-ratio:350/334;margin:8px auto 0}
+.flower>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.petal{cursor:pointer;transition:fill .3s}
+.fill{transform-origin:0 0;animation:open .45s both cubic-bezier(.2,.8,.3,1.1)}
+@keyframes open{from{transform:scale(.25);opacity:.3}}
+.pl{position:absolute;width:112px;height:88px;margin:-44px 0 0 -56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;font-size:14.500px;font-weight:620;line-height:1.18;color:var(--on-pale);border-radius:40px;overflow-wrap:anywhere}
+.pl.full{color:#fff}
+.eye{position:absolute;left:50%;top:53.700%;width:96px;height:96px;margin:-48px 0 0 -48px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;pointer-events:none;border-radius:50%;background:var(--throat)}
+.eye b{font-size:46px;line-height:.9;font-weight:700;font-stretch:90%}.eye span{font-size:12.500px;line-height:1.1;max-width:78px}
+.tell{text-align:center;margin-top:12px}
+.tell .a{font-size:23px;font-weight:650;line-height:1.25}.tell .b{color:var(--soft)}.tell .c{font-size:14px;color:var(--soft);margin:6px auto 0;max-width:310px;line-height:1.4}
+.go{display:block;width:100%;min-height:58px;border-radius:29px;background:var(--strong);color:var(--page);font-size:19px;font-weight:650;text-align:center;padding:8px 20px;margin-top:16px;line-height:1.2}
+.log{display:block;margin:4px auto 0;min-height:44px;font-weight:650;padding:0 12px;text-align:center}
+.week{display:grid;grid-template-columns:repeat(7,1fr);padding:18px 14px 20px;text-align:center;font-size:13px;color:var(--soft)}
+.week svg{display:block;margin:0 auto 2px;width:38px;height:38px}
+.week .on{color:var(--ink);font-weight:700}
+</style>
+</head>
+<body>
+<main class="phone" id="phone"></main>
+<aside class="bench">
+  <h1>D. The hibiscus</h1>
+  <p>Tap a petal to log that health area. Full check-in fills the whole flower.</p>
+  <fieldset><legend>Situation</legend><div class="opts" id="o-state"></div></fieldset>
+  <fieldset><legend>Language</legend><div class="opts" id="o-lang"></div></fieldset>
+  <fieldset><legend>Theme</legend><div class="opts" id="o-theme"></div></fieldset>
+  <p><a href="index.html" style="color:inherit">Compare all four designs</a></p>
+</aside>
+<script src="core.js"></script>
+<script>
+const P5=['menstrual_cycle','energy_fatigue','nutrition','pain_discomfort','skin_hair'];
+const PATH='M0 -18C-30 -48 -76 -84 -68 -128C-64 -147 -49 -142 -43 -154C-34 -168 -17 -157 0 -166C17 -157 34 -169 45 -153C51 -142 65 -147 68 -127C76 -84 30 -48 0 -18Z';
+const VEIN='M0 -52L0 -136M-7 -52C-20 -84 -36 -100 -44 -128M7 -52C20 -84 36 -100 44 -128';
+const CX=175,CY=179.400,WEEK=[4,3,0,5,4,2,0]; // petals logged on each of the last 7 days
+const mini=(n,s=1)=>`<svg viewBox="-180 -180 360 360" aria-hidden="true">${P5.map((_,i)=>`<path d="${PATH}" transform="rotate(${i*72})" fill="var(--${i<n?'petal':'pale'})" stroke="var(--page)" stroke-width="9"/>`).join('')}<circle r="34" fill="var(--throat)"/></svg>`;
+let last=null;
+function onState(){last=null}
+function draw(){
+  const s=status(),n=P5.filter(k=>areaDone[k]).length;done=n===5;
+  const petals=P5.map((k,i)=>`<g transform="translate(${CX} ${CY}) rotate(${i*72})"><path class="petal" data-k="${k}" d="${PATH}" fill="var(--pale)" stroke="var(--page)" stroke-width="3"/>${areaDone[k]?`<g pointer-events="none" class="${last===k||last==='all'?'fill':''}" style="animation-delay:${last==='all'?i*110:0}ms"><path d="${PATH}" fill="var(--petal)" stroke="var(--page)" stroke-width="3"/><path d="${VEIN}" stroke="var(--vein)" stroke-width="2" fill="none" stroke-linecap="round" opacity=".55"/></g>`:''}</g>`).join('');
+  const labels=P5.map((k,i)=>{const a=i*72*Math.PI/180,r=106;const x=(CX+r*Math.sin(a))/350*100,y=(CY-r*Math.cos(a))/334*100;
+    return `<button class="pl${areaDone[k]?' full':''}" data-k="${k}" data-bg="${areaDone[k]?'--petal':'--pale'}" aria-pressed="${!!areaDone[k]}" style="left:${x}%;top:${y}%">${t('area.'+k)}</button>`}).join('');
+  const days=WEEK.map((v,i)=>{const d=new Date(NOW);d.setDate(d.getDate()-6+i);const c=i===6?n:state==='first'?0:v;return `<div class="${i===6?'on':''}" role="img" aria-label="${fmt(d,{weekday:'long'})}: ${c}/5">${mini(c)}${fmt(d,{weekday:lang==='en'?'short':'narrow'})}</div>`}).join('');
+  mount(`<section class="hero">${topBar()}<div class="flower"><svg viewBox="0 0 350 334">${petals}</svg>${labels}<div class="eye"><span>${t('cycle.dayLabel')}</span><b>${today()??'–'}</b></div></div>
+   <div class="tell" aria-live="polite"><p class="a">${done?t('addLog.done'):s.a}</p><p class="b">${done?s.a:s.b}</p>${s.c?`<p class="c">${done?s.b+'. ':''}${s.c}</p>`:''}</div>
+   <button class="go" id="go">${done?t('home.addMore'):t('addLog.full')}</button><button class="log">${t('cycle.logPeriod')}</button></section>
+  ${helpPair()}<div class="week">${days}</div><div style="border-top:1px solid var(--line)"></div>${extras()}`);
+  last=null;
+  document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;areaDone[k]=!areaDone[k];last=k;draw();document.querySelector(`button[data-k="${k}"]`).focus({preventScroll:true})});
+  $('go').onclick=()=>{if(done)return;P5.forEach(k=>areaDone[k]=true);last='all';draw()};
+}
+bench();draw();
+</script>
+<script src="embed.js"></script>
+</body>
+</html>
