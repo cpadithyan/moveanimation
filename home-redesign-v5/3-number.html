@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AURA Home: 3. The big number</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,100..800&family=Anek+Devanagari:wdth,wght@75..125,100..800&family=Anek+Tamil:wdth,wght@75..125,100..800&family=Anek+Telugu:wdth,wght@75..125,100..800&family=Anek+Kannada:wdth,wght@75..125,100..800&family=Anek+Malayalam:wdth,wght@75..125,100..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.phone{--page:#7E1A45;--ink:#FFF1F5;--soft:#F0C3D2;--line:#A04A70;--hole:#B9698B;--strong:#FFF1F5;--blush:#8F2A56;--urgent:#FFD0C9}
+.phone.dark{--page:#4A1029;--line:#733251;--hole:#8C4A69;--blush:#5B1B38}
+.hero{background:none}
+.now{background:#FFF1F5;color:#2B0D20;--urgent:#B3261E;--soft:#6B4B5C;--ink:#2B0D20;--page:#FFF1F5}
+.now .face{background:#7E1A45;color:#FFF1F5}
+.tabs .plus{color:#7E1A45}
+.big{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:8px}
+.big .num{font-size:206px;line-height:.76;font-weight:700;font-stretch:92%;letter-spacing:-.035em;margin:16px 0 10px -8px;font-variant-numeric:lining-nums}
+.big .lab{font-size:17px;font-weight:600;line-height:1.25;color:var(--on-soft)}
+.side{flex:none;margin-right:-8px}.side .est{display:none}
+.bars{display:block;width:100%;height:auto;margin:12px 0 0}
+.hero .say{margin-top:16px;min-height:100px}
+.empty{font-size:54px;line-height:1.02;font-weight:700;font-stretch:90%;letter-spacing:-.02em;margin:34px 0 16px}
+</style>
+</head>
+<body>
+<main class="phone" id="phone"></main>
+<aside class="bench">
+  <h1>3. The big number</h1>
+  <p>The whole screen is raspberry. Tap a phase, or drag along the 28 bars, to look at any day.</p>
+  <fieldset><legend>Situation</legend><div class="opts" id="o-state"></div></fieldset>
+  <fieldset><legend>Language</legend><div class="opts" id="o-lang"></div></fieldset>
+  <fieldset><legend>Theme</legend><div class="opts" id="o-theme"></div></fieldset>
+  <p><a href="index.html" style="color:inherit">Compare all six designs, version 5</a></p>
+</aside>
+<script src="core.js"></script>
+<script>
+function bars(){
+  const T=today();let o='';
+  for(let d=1;d<=LEN;d++){const x=(d-1)*12.5,on=d===cur(),h=on?46:30,y=48-h;
+    o+=!T?`<rect x="${x}" y="18" width="9.500" height="30" rx="3" fill="var(--on)" opacity=".22"/>`
+    :d>T?`<rect x="${x}" y="${y}" width="9.500" height="${h}" rx="3" fill="var(--${phase(d)})" opacity="${on?.75:.32}"/>`
+    :logged(d)||d===T?`<rect x="${x}" y="${y}" width="9.500" height="${h}" rx="3" fill="${d===T?'#fff':`var(--${phase(d)})`}"/>`
+    :`<rect x="${x+.8}" y="${y+.8}" width="7.900" height="${h-1.6}" rx="2.500" stroke="var(--${phase(d)})" stroke-width="1.600"/>`;
+    if(d===T)o+=`<circle cx="${x+4.750}" cy="56" r="2.600" fill="#fff"/>`}
+  return `<svg class="bars" viewBox="0 0 347 60" fill="none" aria-hidden="true">${o}</svg>`;
+}
+function draw(){
+  const d=cur();
+  mount(`<section class="hero">${topBar()}${d?`<div class="big"><div><p class="lab">${t('cycle.dayLabel')}</p><p class="num">${d}</p></div><div class="side">${phases('stack')}</div></div>`:`<p class="empty">${t('cycle.yourCycle')}</p>${phases('across')}`}
+  <div id="days" ${slider()}>${bars()}</div>${say(shortInfo())}${goBtn()}${also()}</section>${helpPair()}${areaRows()}${extras()}`);
+  wireCommon();wireDays(x=>clampDay(Math.floor(x*347/12.5)+1));
+}
+bench();draw();
+</script>
+<script src="embed.js"></script>
+</body>
+</html>

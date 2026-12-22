@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AURA Home: 6. The dome</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,100..800&family=Anek+Devanagari:wdth,wght@75..125,100..800&family=Anek+Tamil:wdth,wght@75..125,100..800&family=Anek+Telugu:wdth,wght@75..125,100..800&family=Anek+Kannada:wdth,wght@75..125,100..800&family=Anek+Malayalam:wdth,wght@75..125,100..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.hero{background:none;color:var(--ink);padding:0 0 20px}
+.dome{position:relative;color:var(--on);height:392px}
+.dome>svg{overflow:visible;position:absolute;inset:0;width:100%;height:392px}
+.dome .top{position:relative;padding:46px 20px 0}
+.hero .hi{color:var(--on-soft)}
+.mid{position:absolute;left:0;right:0;top:118px;text-align:center;pointer-events:none}
+.mid .lab{font-size:17px;color:var(--on-soft);line-height:1.2}
+.mid .num{font-size:142px;line-height:.82;font-weight:620;font-stretch:105%;letter-spacing:-.045em;margin:12px 0 8px;font-variant-numeric:lining-nums}
+.mid .ph{font-size:19px;font-weight:600;line-height:1.2}
+.mid.none{top:170px}.mid.none .lab{font-size:28px;font-weight:650;color:var(--on)}
+.edge{position:absolute;left:0;right:0;top:212px;height:180px}
+.under{padding:24px 20px 0}
+.hero .say .b,.hero .say .c{color:var(--soft)}
+.under .say{margin-top:12px;min-height:100px}
+</style>
+</head>
+<body>
+<main class="phone" id="phone"></main>
+<aside class="bench">
+  <h1>6. The dome</h1>
+  <p>Tap a phase, or tap or drag along the curved edge to look at any day.</p>
+  <fieldset><legend>Situation</legend><div class="opts" id="o-state"></div></fieldset>
+  <fieldset><legend>Language</legend><div class="opts" id="o-lang"></div></fieldset>
+  <fieldset><legend>Theme</legend><div class="opts" id="o-theme"></div></fieldset>
+  <p><a href="index.html" style="color:inherit">Compare all six designs, version 5</a></p>
+</aside>
+<script src="core.js"></script>
+<script>
+// The dome is part of one big circle; the days sit just inside its lower edge.
+const CX=195,CY=92,RR=292,A0=-35,STEPA=70/(LEN-1),rim=(d,r=RR-30)=>{const a=(A0+(d-1)*STEPA)*Math.PI/180;return [CX+r*Math.sin(a),CY+r*Math.cos(a)].map(n=>+n.toFixed(1))};
+function dome(){
+  const T=today();let o=`<path d="M0 0H390V${(CY+Math.sqrt(RR*RR-195*195)).toFixed(1)}A${RR} ${RR} 0 0 1 0 ${(CY+Math.sqrt(RR*RR-195*195)).toFixed(1)}Z" fill="var(--berry)"/>`;
+  for(let d=1;d<=LEN;d++){const [x,y]=rim(d),c=T?`var(--${phase(d)})`:'var(--on-soft)';
+    if(d===T){o+=`<circle cx="${x}" cy="${y}" r="4.500" fill="#fff"/>`;continue}
+    o+=T&&d<T?(logged(d)?`<circle cx="${x}" cy="${y}" r="4.500" fill="${c}"/>`:`<circle cx="${x}" cy="${y}" r="4" stroke="${c}" stroke-width="1.500"/>`):`<circle cx="${x}" cy="${y}" r="2.800" fill="${c}" opacity=".75"/>`;
+    if(d===sel)o+=`<circle cx="${x}" cy="${y}" r="9" stroke="#fff" stroke-width="2.200"/>`}
+  if(T){const [x,y]=rim(T,RR);o+=`<circle cx="${x}" cy="${y}" r="16" fill="#fff" stroke="var(--berry)" stroke-width="5"/>`+(done?`<path d="M${x-5.500} ${y+.5}l4 4 7-8.500" stroke="#7E1A45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`:`<circle cx="${x}" cy="${y}" r="4.500" fill="#7E1A45"/>`)}
+  return `<svg viewBox="0 0 390 392" preserveAspectRatio="xMidYMin slice" fill="none" aria-hidden="true">${o}</svg>`;
+}
+function draw(){
+  mount(`<section class="hero"><div class="dome" data-bg="--berry">${dome()}${topBar()}${today()?`<div class="mid"><p class="lab">${t('cycle.dayLabel')}</p><p class="num">${cur()}</p></div>`:`<div class="mid none"><p class="lab">${t('cycle.yourCycle')}</p></div>`}<div class="edge" id="days" ${slider()}></div></div>
+  <div class="under"><div class="light">${phases('across')}</div>${say(shortInfo())}${goBtn().replace('class="go"','class="go solid"')}${also()}</div></section>${helpPair()}${areaRows()}${extras()}`);
+  wireCommon();wireDays(x=>{const a=Math.asin(Math.max(-1,Math.min(1,(x*390-CX)/(RR-30))))*180/Math.PI;return clampDay(Math.round((a-A0)/STEPA)+1)});
+}
+bench();draw();
+</script>
+<script src="embed.js"></script>
+</body>
+</html>
