@@ -14,15 +14,15 @@
 body{font-family:"Anek Latin",system-ui,sans-serif;font-size:17px;line-height:1.45;color:#2B0D20;background:#E3DCE0}
 button{font:inherit;border:0;cursor:pointer}
 :focus-visible{outline:3px solid #2B0D20;outline-offset:3px}
-header{padding:36px 32px 0;max-width:1400px;margin:auto}
+header{padding:36px 32px 0;max-width:1780px;margin:auto}
 h1{font-size:40px;line-height:1.08;font-weight:700;font-stretch:108%;letter-spacing:-.01em}
 header p{margin-top:8px;max-width:64ch}
 .bar{position:sticky;top:0;z-index:2;background:#E3DCE0;border-bottom:1px solid #CDBFC7;margin-top:20px}
-.bar>div{max-width:1400px;margin:auto;padding:12px 32px;display:flex;flex-wrap:wrap;gap:10px 28px}
+.bar>div{max-width:1780px;margin:auto;padding:12px 32px;display:flex;flex-wrap:wrap;gap:10px 28px}
 .set{display:flex;flex-wrap:wrap;gap:6px}
 .set button{background:#fff;color:inherit;border-radius:8px;min-height:40px;padding:6px 13px;font-size:16px}
 .set button[aria-pressed=true]{background:#2B0D20;color:#fff}
-.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:48px 32px;max-width:1400px;margin:auto;padding:32px 32px 64px}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:48px 32px;max-width:1780px;margin:auto;padding:32px 32px 64px}
 article{width:390px;max-width:100%}
 h2{font-size:25px;font-weight:680;line-height:1.2}
 article p{margin:4px 0 18px;min-height:3em}
@@ -32,12 +32,13 @@ iframe{width:100%;height:100%;border:0;display:block}
 </style>
 </head>
 <body>
-<header><h1>AURA Home, version 7</h1><p>The ring design with your changes: phases by name only, a place for AURA Move, today’s cards for the health areas, and AURA Safe moved into Move. The buttons change all three screens.</p></header>
+<header><h1>AURA Home, version 7</h1><p>The ring design with your changes: phases by name only, AURA Move on Home under “Something feels wrong?”, today’s cards for the health areas, and AURA Safe in the bottom bar where Move was. The buttons change all the screens.</p></header>
 <div class="bar"><div><div class="set" id="s" role="group" aria-label="Situation"></div><div class="set" id="d" role="group" aria-label="Theme"></div></div></div>
 <div class="row">
-<article><h2>Home on the phone</h2><p>Works like the app: scroll, tap a phase, tap Check in, open Move.</p><div class="shell"><iframe src="home.html" title="Home, clickable"></iframe></div></article>
+<article><h2>Home on the phone</h2><p>Works like the app: scroll, tap a phase, tap Check in, open Move or Safe.</p><div class="shell"><iframe src="home.html" title="Home, clickable"></iframe></div></article>
 <article><h2>Home, the whole page</h2><p>The same Home from top to bottom, without scrolling.</p><div class="shell" id="f-home"><iframe src="home.html?full" title="Home, whole page"></iframe></div></article>
-<article><h2>Move, with AURA Safe</h2><p>AURA Safe is the first thing in Move, above the run.</p><div class="shell" id="f-move"><iframe src="home.html?full&view=move" title="Move, whole page"></iframe></div></article>
+<article><h2>AURA Safe</h2><p>Opens from the bottom bar, one tap from every AURA tab. Same content as today, in the new colours.</p><div class="shell" id="f-safe"><iframe src="home.html?full&view=safe" title="AURA Safe, whole page"></iframe></div></article>
+<article><h2>Move</h2><p>Opens from its card on Home. “AURA” at the bottom right goes back.</p><div class="shell" id="f-move"><iframe src="home.html?full&view=move" title="Move, whole page"></iframe></div></article>
 </div>
 <script>
 const st={state:'day',dark:false},F=[...document.querySelectorAll('iframe')];
