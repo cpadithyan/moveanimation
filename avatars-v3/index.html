@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AURA avatars, version 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#35092B;--soft:#7A5A6E;--rasp:#7E1A45;--line:#EAD6DF}
+*{box-sizing:border-box}body{margin:0;background:#FCF7F9;color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:40px 20px 72px}h1{font-size:34px;line-height:1.15;margin:0 0 8px;letter-spacing:-.02em}h2{font-size:22px;margin:48px 0 16px}
+p{margin:0;max-width:62ch;color:var(--soft)}svg{display:block;width:100%}
+.row{display:grid;grid-template-columns:repeat(5,1fr);gap:28px 20px;margin:32px 0 0}.row figure{margin:0;text-align:center}figcaption{margin-top:8px;font-weight:500;font-size:15px}
+.use{display:grid;grid-template-columns:1fr 1.25fr;gap:16px}.panel{background:var(--rasp);color:#fff;border-radius:22px;padding:18px 20px;display:flex;align-items:center;justify-content:space-between}
+.panel small{display:block;color:#F3C9D8;font-size:13px}.panel b{font-size:20px}.panel span{width:48px;flex:none}
+.pick{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:10px}.pick span{width:58px;border-radius:50%;padding:3px;border:2px solid transparent}.pick .on{border-color:var(--rasp)}
+@media(max-width:720px){.row{grid-template-columns:repeat(3,1fr);gap:18px 14px}.use{grid-template-columns:1fr}h1{font-size:28px}}
+</style><script src="avatars.js"></script></head><body><main>
+<h1>AURA avatars, version 3</h1><p>Elegant drawings: the head turned a little, eyes lowered, deep colours, fine lines and gold. The same ten women.</p>
+<div class="row" id="all"></div><h2>In the app</h2><div class="use"><div class="panel"><div><small>Good morning</small><b>Maya</b></div><span id="me"></span></div><div class="pick" id="pick"></div></div>
+</main><script>
+const nm=n=>n[0].toUpperCase()+n.slice(1),$=i=>document.getElementById(i);
+$('all').innerHTML=NAMES.map(n=>`<figure>${portrait(n)}<figcaption>${nm(n)}</figcaption></figure>`).join('');$('me').innerHTML=portrait('bina');
+$('pick').innerHTML=NAMES.map((n,i)=>`<span class="${i===1?'on':''}">${portrait(n)}</span>`).join('');
+document.querySelectorAll('svg').forEach((s,i)=>{const c=s.querySelector('clipPath'),o=c.id;c.id=o+i;s.querySelector(`[clip-path="url(#${o})"]`).setAttribute('clip-path',`url(#${o+i})`)});
+</script></body></html>
