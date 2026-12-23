@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AURA avatars, version 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#35092B;--soft:#7A5A6E;--rasp:#7E1A45;--line:#EAD6DF;--page:#FCF7F9}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:40px 20px 72px}h1{font-size:34px;line-height:1.15;margin:0 0 8px;letter-spacing:-.02em}h2{font-size:25px;margin:0 0 4px;letter-spacing:-.01em}
+p{margin:0;max-width:62ch;color:var(--soft)}section{margin-top:56px}img{display:block;border-radius:50%}
+.row{display:grid;grid-template-columns:repeat(5,1fr);gap:28px 20px;margin:24px 0 24px}.row figure{margin:0;text-align:center}.row img{width:100%;height:auto}figcaption{margin-top:8px;font-weight:500;font-size:15px}
+.use{display:grid;grid-template-columns:1fr 1.25fr;gap:16px}.panel{background:var(--rasp);color:#fff;border-radius:22px;padding:18px 20px;display:flex;align-items:center;justify-content:space-between}
+.panel small{display:block;color:#F3C9D8;font-size:13px}.panel b{font-size:20px}.panel img{width:48px;height:48px;flex:none}
+.pick{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.pick img{width:52px;height:52px}
+.pick span{border-radius:50%;padding:3px;border:2px solid transparent}.pick span.on{border-color:var(--rasp)}
+@media(max-width:720px){.row{grid-template-columns:repeat(3,1fr);gap:18px 14px}.use{grid-template-columns:1fr}h1{font-size:28px}}
+</style></head><body><main>
+<h1>AURA avatars, version 2</h1><p>Drawn again from the start: real face shapes, new eyes, silky hair and soft light. The same ten women, in two versions.</p>
+<div id="out"></div></main><script>
+const NAMES=['asha','bina','chitra','diya','esha','farah','gauri','hema','isha','jaya'];
+const T={open:['1. Eyes open','Friendly and personal: she looks back at you.'],calm:['2. Eyes closed','Calm, like a quiet moment for herself.']};
+const nm=n=>n[0].toUpperCase()+n.slice(1),im=(n,k,z)=>`<img src="img/${n}-${k}.webp" alt="${nm(n)}" width="${z}" height="${z}">`;
+document.getElementById('out').innerHTML=Object.keys(T).map(k=>`<section id="${k}"><h2>${T[k][0]}</h2><p>${T[k][1]}</p><div class="row">${NAMES.map(n=>`<figure>${im(n,k,512)}<figcaption>${nm(n)}</figcaption></figure>`).join('')}</div><div class="use"><div class="panel"><div><small>Good morning</small><b>Maya</b></div>${im('gauri',k,48)}</div><div class="pick">${NAMES.map((n,i)=>`<span class="${i===6?'on':''}">${im(n,k,52)}</span>`).join('')}</div></div></section>`).join('');
+</script></body></html>
