@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AURA Home, version 7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,100..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main class="phone" id="phone"></main>
+<script src="core.js"></script>
+<script>
+const Q=new URLSearchParams(location.search);
+let screen=Q.get('view')||'home',allAreas=false,moved=false;
+document.head.insertAdjacentHTML('beforeend','<style>body{padding:0!important;display:block!important;background:none!important}.phone{width:390px;border-radius:0!important;outline:0!important}</style>');
+if(Q.has('full'))document.body.classList.add('full');
+
+/* the ring, unchanged from version 5 */
+const SLOT=360/LEN,C=160,R=140,midA=d=>(d-.5)*SLOT;
+const xy=(a,r=R)=>[C+r*Math.sin(a*Math.PI/180),C-r*Math.cos(a*Math.PI/180)].map(n=>+n.toFixed(1));
+const arc=(a,b,r=R)=>{const [x1,y1]=xy(a,r),[x2,y2]=xy(b,r);return `M${x1} ${y1}A${r} ${r} 0 ${b-a>180?1:0} 1 ${x2} ${y2}`};
+function ring(){
+  const T=today();if(!T)return `<svg viewBox="0 0 320 320" fill="none" aria-hidden="true"><circle cx="160" cy="160" r="${R}" stroke="var(--on-soft)" stroke-width="12" opacity=".3"/></svg>`;
+  let o='';
+  for(const [k,f,l] of PH){const a=(f-1)*SLOT+3.6,b=l*SLOT-3.6,u=Math.min(b,midA(T));
+    o+=`<path d="${arc(a,b)}" stroke="var(--${k})" stroke-width="12" stroke-linecap="round" opacity=".3"/>`;
+    if(u>a)o+=`<path d="${arc(a,u)}" stroke="var(--${k})" stroke-width="12" stroke-linecap="round"/>`}
+  for(let d=1;d<=T;d++)if(d<T||done){const [x,y]=xy(midA(d),R-19);o+=logged(d)?`<path d="${arc(midA(d)-1.9,midA(d)+1.9,R-19)}" stroke="var(--on)" stroke-width="4" stroke-linecap="round"/>`:`<circle cx="${x}" cy="${y}" r="1.600" fill="var(--on-soft)"/>`}
+  if(sel){const [x,y]=xy(midA(sel));o+=`<circle cx="${x}" cy="${y}" r="13" fill="var(--berry)" stroke="#fff" stroke-width="3"/>`}
+  const [x,y]=xy(midA(T));
+  o+=`<circle cx="${x}" cy="${y}" r="17" fill="#fff" stroke="var(--berry)" stroke-width="5"/>`+(done?`<path d="M${x-5.5} ${y+.5}l4 4 7-8.500" stroke="#7E1A45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`:'');
+  return `<svg viewBox="0 0 320 320" fill="none" aria-hidden="true">${o}</svg>`;
+}
+
+const IC={bolt:'<path d="M13 3L5 13.500h6L10.500 21 19 10.500h-6z"/>',pulse:'<path d="M3 12h4l2.500-6.500 4.500 13 2.500-6.500H21"/>',apple:'<path d="M12 8c-1.800-1.600-6.500-1.400-6.500 4.200C5.500 16.500 8 20 10 20c.9 0 1.200-.5 2-.5s1.100.5 2 .5c2 0 4.500-3.500 4.500-7.800C18.500 6.600 13.800 6.400 12 8zM12 8c0-2 .8-3.600 2.500-4.500"/>',face:'<circle cx="12" cy="13" r="7.500"/><path d="M4.800 11c4 0 6.700-1.600 8-4.500 1 2.600 3.200 4 6.400 4.200M9.500 14v.1M14.500 14v.1"/>',drop:'<path d="M12 3.500c3.500 4.200 6 7.200 6 10.500a6 6 0 0 1-12 0c0-3.300 2.500-6.300 6-10.500z"/>',leaf:'<path d="M5 19C5 9 11 5 20 5c0 9-4 15-12 14M5 19c2-5 5-8 9-9.500"/>',cal:'<path d="M5 6h14v14H5zM5 10.500h14M9 3.500V7M15 3.500V7M9 15l2 2 4-4"/>',chev:'<path d="M9 5l7 7-7 7"/>',gear:'<circle cx="12" cy="12" r="3.200"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.200 2.200M16.200 16.200l2.200 2.200M18.400 5.600l-2.200 2.200M7.800 16.200l-2.200 2.200"/>',list:'<path d="M5 6h14M5 12h14M5 18h9"/>',run:'<path d="M9 5l9 7-9 7z"/>'};
+// Example answers. Each: key, tone, icon, answer, question name, when, 7 days (0 to 3, null = not logged)
+const TILES=[['Energy & fatigue','amber','bolt','A bit tired','Energy','Yesterday',[2,1,null,2,2,1,null]],['Pain & discomfort','rose','pulse','No pain','Pain','Yesterday',[1,1,null,0,0,0,null]],['Nutrition','teal','apple','6 to 8 glasses','Water','Yesterday',[1,2,2,null,3,2,null]],['Skin & hair','violet','face','Clear','Skin','Fri 18 Dec',[null,null,2,null,null,null,null]],['Menstrual cycle','rose','drop','Nothing unusual','Discharge','Sun 20 Dec',[null,null,null,null,1,null,null]],['Lifestyle','teal','leaf','7 to 8 hours','Sleep','Yesterday',[2,3,2,null,2,3,null]]];
+function trend(v,c){const X=i=>4+i*23,Y=s=>23-s*6.3;let o='',p=null;
+  v.forEach((s,i)=>{if(s==null){p=null;return}if(p!=null)o+=`<path d="M${X(i-1)} ${Y(p)}L${X(i)} ${Y(s)}" stroke="${c}" stroke-width="1.700"/>`;o+=`<circle cx="${X(i)}" cy="${Y(s)}" r="2.600" fill="${c}"/>`;p=s});
+  return `<svg class="tr" viewBox="0 0 146 28" fill="none" aria-hidden="true"><path d="M0 27.500h146" stroke="var(--edge)"/>${o}</svg>`}
+const tile=([n,c,i,v,q,w,d])=>{const none=state==='first';return `<button class="tile"><span class="ic" style="background:var(--${c}-s);color:var(--${c})">${svg(IC[i],21)}</span><span class="n">${n}</span>${none?`<span class="m">${q}: not logged yet</span>`:`<span class="v">${v}</span>${trend(d,`var(--${c})`)}<span class="m">${q} · ${w}</span>`}</button>`};
+const areas=()=>`<section><div class="head"><h2>Your health areas</h2><button id="all">${allAreas?'Show less':'Show all '+TILES.length}</button></div><div class="tiles">${TILES.slice(0,allAreas?6:4).map(tile).join('')}</div></section>`;
+
+// Week 3 run: 5 min walk, 90 s run, 90 s walk, 3 min run, 3 min walk, 90 s, 90 s, 3 min run, 5 min walk = 25 min
+const SEG=[[0,300],[1,90],[0,90],[1,180],[0,180],[1,90],[0,90],[1,180],[0,300]];
+// Week 1: 5 min walk, 1 min runs with 90 s walks between, 5 min walk
+const SEG1=[[0,300],...Array(7).fill([[1,60],[0,90]]).flat(),[1,60],[0,300]];
+const sky=()=>`<div class="sky" role="img" aria-label="Today's run: walking and running in turns">${(state==='first'?SEG1:SEG).map(([r,s])=>`<i class="${r?'r':''}" style="flex:${s} 0 0"></i>`).join('')}</div><div class="key"><span class="r">Run</span><span>Walk</span></div>`;
+function moveCard(){
+  if(state==='first')return `<section class="move"><div class="cap"><b>AURA Move</b></div><h3>Start with a walk</h3><p>Three runs a week, walking and running, a little more each week.</p>${sky()}<button class="btn" data-move>See how it works</button></section>`;
+  // An urgent card is open today: never invite a run.
+  if(state==='urgent')return `<section class="move"><div class="cap"><b>AURA Move</b><span>7 of 27 runs done</span></div><h3>No run today</h3><p>Get care first. Your plan will wait for you.</p></section>`;
+  if(state==='period')return `<section class="move"><div class="cap"><b>AURA Move</b><span>7 of 27 runs done</span></div><h3>Rest day</h3><p>Next run: Week 3 · Run 2. Rest days in between are part of the plan.</p><button class="btn" data-move>Open Move</button></section>`;
+  return `<section class="move"><div class="cap"><b>AURA Move</b><span>7 of 27 runs done</span></div><h3>Today’s run, 25 min</h3><p>Week 3 · Run 2</p>${sky()}<button class="btn" data-move>View run</button></section>`;
+}
+const weekly=()=>`<button class="week"><span class="ib" style="background:var(--teal-s);color:var(--teal)">${svg(IC.cal,24)}</span><span><b>How was your week?</b><small>5 questions, asked once a week</small></span>${svg(IC.chev,20)}</button>`;
+const vision=()=>`<section><div class="head"><h2>Your 6-month vision</h2><button>Edit</button></div><div class="goals">${[['Better sleep','violet','leaf',5],['Less pain','amber','pulse',4],['Move my body','teal','bolt',2]].map(([n,c,i,k])=>`<div class="goal"><span class="ib" style="width:36px;height:36px;border-radius:9px;background:var(--${c}-s);color:var(--${c})">${svg(IC[i],20)}</span><b>${n}</b><small>${state==='first'?'Not logged yet':`Logged ${k} of 7 days`}</small></div>`).join('')}</div></section>`;
+
+function home(){
+  mount(`<section class="hero">${topBar()}<div class="wheel" id="days" ${slider()}>${ring()}${today()?`<div class="mid"><p class="lab">${t('cycle.dayLabel')}</p><p class="num">${cur()}</p></div>`:`<div class="mid none"><p class="lab">${t('cycle.yourCycle')}</p></div>`}</div>${phases('across')}${say(shortInfo())}${goBtn()}${also()}</section>
+  <button class="wrongrow">${svg(I.warn,25)}<span>Something feels wrong?</span>${svg(IC.chev,20)}</button>
+  <div class="body">${moveCard()}${weekly()}${areas()}${vision()}</div><p class="fine">${FINE}</p>`);
+  wireCommon();wireDays((x,y)=>{x-=.5;y-=.5;if(Math.hypot(x,y)<.3)return;return clampDay(Math.floor(((Math.atan2(x,-y)*180/Math.PI+360)%360)/SLOT)+1)});
+  $('all').onclick=()=>{allAreas=!allAreas;draw()};
+  document.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>go('move'));
+  document.querySelectorAll('.tabs button')[4].onclick=()=>go('move');
+}
+function move(){
+  const p=$('phone'),first=state==='first',rest=state==='period',n=first?0:7,L=2*Math.PI*84;
+  p.className='phone'+(dark?' dark':'');
+  p.innerHTML=`<div class="scroll"><div class="mv"><div class="top"><div class="who"><p class="hi">Good morning</p><p class="name">Priya</p></div><button class="icon" aria-label="Settings">${svg(IC.gear,24)}</button></div>
+  <button class="safe"><span class="ib" style="background:var(--rose-s);color:var(--rose)">${svg(I.safe,26)}</span><span><b>AURA Safe</b><small>Trusted contacts, SOS, Reach Safely</small></span>${svg(IC.chev,20)}</button>
+  <section class="mring"><div class="w"><svg viewBox="0 0 190 190" fill="none" aria-hidden="true"><circle cx="95" cy="95" r="84" stroke="var(--card)" stroke-width="14"/>${n?`<circle cx="95" cy="95" r="84" stroke="var(--strong)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${L*n/27} ${L}" transform="rotate(-90 95 95)"/>`:''}</svg><div class="c">Week<b>${first?1:3}</b>of 9 weeks</div></div><p>${first?'Your first step is a gentle one.':'7 of 27 runs done'}</p></section>
+  <section class="stats"><div><b>${n}</b>Runs</div><div><b>${first?0:168}</b>Minutes</div><div><b>${first?0:2}</b>Week streak</div></section>
+  <section><div class="head"><h2>Today</h2><button>Full plan</button></div><div class="runc"><h3>${first?'Week 1 · Run 1':'Week 3 · Run 2'}</h3><p>${state==='urgent'?'Not today. Get care first, your plan will wait for you.':rest?'Next run. Rest days in between are part of the plan.':first?'A gentle first run, mostly walking':'25 min · Runs of 90 sec and 3 min, with equal walks between'}</p>${sky()}${state==='urgent'?'':'<button class="btn">View run</button>'}</div></section>
+  <section><div class="head"><h2>Explore</h2></div><button class="week"><span class="ib" style="background:var(--violet-s);color:var(--violet)">${svg(I.move,24)}</span><span><b>How Move works</b><small>Three runs a week, walking and running, a little more each week.</small></span>${svg(IC.chev,20)}</button></section></div></div>
+  <nav class="tabs t2">${tab(I.home,'Home',1)}${tab(IC.list,'Plan')}<button class="plus" aria-label="Run">${svg(IC.run,28)}</button>${tab(I.ins,'Progress')}<button class="aura" id="back2">AURA ↗</button></nav>`;
+  $('back2').onclick=()=>go('home');
+}
+function go(s){screen=s;draw();const e=document.querySelector('.scroll');if(e)e.scrollTop=0}
+function draw(){screen==='move'?move():home();if(Q.has('full'))parent.postMessage({auraHeight:document.querySelector('.phone').scrollHeight,view:Q.get('view')||'home'},'*')}
+addEventListener('message',e=>{if(e.source!==parent||!e.data||!e.data.aura)return;const n=e.data;if(n.state!==state){state=n.state;done=false;sel=null;ack=false}dark=n.dark;draw()});
+bench=()=>{};draw();document.fonts.ready.then(draw);
+if(parent!==window)parent.postMessage({auraReady:true},'*');
+</script>
+</body>
+</html>

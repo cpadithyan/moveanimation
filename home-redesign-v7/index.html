@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AURA Home, version 7: for approval</title>
+<script>if(location.protocol!=='file:'&&!/(\/|\.html)$/.test(location.pathname)&&!/\/index$/.test(location.pathname))location.replace(location.pathname+'/')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,100..800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Anek Latin",system-ui,sans-serif;font-size:17px;line-height:1.45;color:#2B0D20;background:#E3DCE0}
+button{font:inherit;border:0;cursor:pointer}
+:focus-visible{outline:3px solid #2B0D20;outline-offset:3px}
+header{padding:36px 32px 0;max-width:1400px;margin:auto}
+h1{font-size:40px;line-height:1.08;font-weight:700;font-stretch:108%;letter-spacing:-.01em}
+header p{margin-top:8px;max-width:64ch}
+.bar{position:sticky;top:0;z-index:2;background:#E3DCE0;border-bottom:1px solid #CDBFC7;margin-top:20px}
+.bar>div{max-width:1400px;margin:auto;padding:12px 32px;display:flex;flex-wrap:wrap;gap:10px 28px}
+.set{display:flex;flex-wrap:wrap;gap:6px}
+.set button{background:#fff;color:inherit;border-radius:8px;min-height:40px;padding:6px 13px;font-size:16px}
+.set button[aria-pressed=true]{background:#2B0D20;color:#fff}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:48px 32px;max-width:1400px;margin:auto;padding:32px 32px 64px}
+article{width:390px;max-width:100%}
+h2{font-size:25px;font-weight:680;line-height:1.2}
+article p{margin:4px 0 18px;min-height:3em}
+.shell{width:390px;max-width:100%;height:844px;border-radius:40px;overflow:hidden;outline:7px solid #17131A;background:#fff}
+iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:720px){header{padding:24px 20px 0}h1{font-size:32px}.bar{position:static}.bar>div{padding:12px 20px}.row{padding:24px 0;justify-content:center}article h2,article p{padding:0 20px}}
+</style>
+</head>
+<body>
+<header><h1>AURA Home, version 7</h1><p>The ring design with your changes: phases by name only, a place for AURA Move, today’s cards for the health areas, and AURA Safe moved into Move. The buttons change all three screens.</p></header>
+<div class="bar"><div><div class="set" id="s" role="group" aria-label="Situation"></div><div class="set" id="d" role="group" aria-label="Theme"></div></div></div>
+<div class="row">
+<article><h2>Home on the phone</h2><p>Works like the app: scroll, tap a phase, tap Check in, open Move.</p><div class="shell"><iframe src="home.html" title="Home, clickable"></iframe></div></article>
+<article><h2>Home, the whole page</h2><p>The same Home from top to bottom, without scrolling.</p><div class="shell" id="f-home"><iframe src="home.html?full" title="Home, whole page"></iframe></div></article>
+<article><h2>Move, with AURA Safe</h2><p>AURA Safe is the first thing in Move, above the run.</p><div class="shell" id="f-move"><iframe src="home.html?full&view=move" title="Move, whole page"></iframe></div></article>
+</div>
+<script>
+const st={state:'day',dark:false},F=[...document.querySelectorAll('iframe')];
+const send=()=>F.forEach(f=>f.contentWindow.postMessage({aura:true,...st},'*'));
+function set(id,list,key){const el=document.getElementById(id);el.innerHTML='';for(const [k,l] of list){const b=document.createElement('button');b.textContent=l;b.setAttribute('aria-pressed',String(st[key]===k));b.onclick=()=>{st[key]=k;all();send()};el.append(b)}}
+function all(){set('s',[['day','Ordinary day'],['period','Period and rest day'],['urgent','Needs care today'],['first','First day']],'state');set('d',[[false,'Light'],[true,'Dark']],'dark')}
+addEventListener('message',e=>{if(!F.some(f=>f.contentWindow===e.source))return;if(e.data.auraReady)send();if(e.data.auraHeight)document.getElementById('f-'+e.data.view).style.height=e.data.auraHeight+'px'});
+all();
+</script>
+</body>
+</html>

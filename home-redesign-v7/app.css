@@ -1,0 +1,66 @@
+/* Version 7: the ring from version 5, today's card style for the health areas, and a place for Move. */
+:root{--card:#fff;--edge:#EAD9E1;--walk:#E3A9BD;
+  --amber:#955010;--amber-s:#FADFC2;--rose:#AD2A5B;--rose-s:#F7D6E2;--teal:#176A5E;--teal-s:#D3EAE3;--violet:#5F45AE;--violet-s:#E4DDF7}
+.dark{--card:#241B25;--edge:#3A2C3C;--walk:#7A3C55;
+  --amber:#F0B070;--amber-s:#3D2A18;--rose:#F07A9F;--rose-s:#43202F;--teal:#7CCDBF;--teal-s:#17332F;--violet:#B9A6F2;--violet-s:#2E2547}
+.wheel{position:relative;width:284px;max-width:100%;aspect-ratio:1;margin:6px auto 14px;border-radius:50%}
+.wheel svg{display:block;width:100%;height:100%;overflow:visible}
+.mid{position:absolute;inset:20%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.mid .lab{font-size:16px;line-height:1.2;color:var(--on-soft)}
+.mid .num{font-size:104px;line-height:.84;font-weight:600;font-stretch:108%;letter-spacing:-.04em;margin:8px 0 6px;font-variant-numeric:lining-nums}
+.mid.none .lab{font-size:22px;font-weight:600;color:var(--on)}
+.hero .say{margin-top:10px;min-height:92px}
+.phs.across .ph1{min-height:44px;padding:9px 8px}
+.phs.across i{margin-bottom:6px}
+.wrongrow{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 20px;border-bottom:1px solid var(--line);color:var(--urgent);font-weight:600;font-size:17px}
+.wrongrow span{flex:1}.wrongrow svg{flex:none}
+.body{padding:20px 16px 0;display:grid;gap:28px}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 4px;margin-bottom:12px}
+.head h2{font-size:21px;font-weight:650;line-height:1.25}
+.head button{font-weight:600;color:var(--strong);min-height:44px;margin:-10px 0}
+/* Move on Home: today's run drawn as a skyline. Tall = run, low = walk, width = time. */
+.move{display:block;width:100%;background:var(--blush);border-radius:22px;padding:18px 18px 16px}
+.move .cap{display:flex;justify-content:space-between;font-size:15px;color:var(--soft)}
+.move .cap b{color:var(--strong);font-weight:650}
+.move h3{font-size:26px;font-weight:650;font-stretch:106%;line-height:1.15;margin-top:4px}
+.move p{color:var(--soft);margin-top:3px}
+.sky{display:flex;align-items:flex-end;gap:3px;height:66px;margin:16px 0 0;border-bottom:2px solid var(--walk)}
+.sky i{display:block;border-radius:6px 6px 0 0;background:var(--walk);height:34%}
+.sky i.r{background:var(--strong);height:100%}
+.key{display:flex;gap:16px;font-size:14px;color:var(--soft);margin-top:7px}
+.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--walk);margin-inline-end:6px}
+.key .r::before{background:var(--strong)}
+.btn{display:grid;place-items:center;width:100%;min-height:52px;border-radius:14px;background:#7E1A45;color:#FFF1F5;font-weight:650;font-size:18px;margin-top:16px}
+.dark .btn{background:#F07A9F;color:#2A0A16}
+/* Same card as today's app: tinted icon, name, latest answer, 7-day line, when. */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:20px;background:var(--card);border:1.5px solid var(--edge)}
+.tile .ic{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;margin-bottom:4px}
+.tile .n{font-size:15px;color:var(--soft);line-height:1.3}
+.tile .v{font-size:21px;font-weight:600;line-height:1.25}
+.tile svg.tr{display:block;width:100%;height:28px}
+.tile .m{font-size:13px;color:var(--soft);line-height:1.35}
+.week,.safe{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border-radius:20px;background:var(--card);border:1.5px solid var(--edge)}
+.week>span:nth-child(2),.safe>span:nth-child(2){flex:1}
+.week b,.safe b{display:block;font-size:17px;font-weight:600;line-height:1.3}
+.week small,.safe small{font-size:14px;color:var(--soft);line-height:1.35;display:block}
+.ib{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;flex:none}
+.goals{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+.goal{flex:0 0 46%;border-radius:20px;padding:14px 16px;background:var(--card);border:1.5px solid var(--edge)}
+.goal b{display:block;font-weight:600;line-height:1.3;margin-top:8px}.goal small{font-size:13px;color:var(--soft)}
+/* The Move screen */
+.mv{padding:0 16px 24px;display:grid;gap:20px}
+.mv .top{padding-inline:4px}
+.mring{background:var(--blush);border-radius:24px;padding:22px 16px;text-align:center}
+.mring .w{position:relative;width:190px;margin:auto}
+.mring .w svg{display:block;width:100%}
+.mring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--soft);line-height:1.2}
+.mring .c b{font-size:66px;line-height:.95;font-weight:600;color:var(--ink)}
+.mring p{margin-top:14px;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats div{background:var(--card);border:1.5px solid var(--edge);border-radius:18px;padding:12px;font-size:14px;color:var(--soft);line-height:1.3}
+.stats b{display:block;font-size:24px;color:var(--ink);font-weight:600}
+.runc{background:var(--card);border:1.5px solid var(--edge);border-radius:20px;padding:16px}
+.runc h3{font-size:20px;font-weight:650}.runc p{color:var(--soft)}
+.tabs.t2 .aura{background:var(--blush);color:var(--strong);border-radius:14px;min-height:48px;font-weight:650;place-items:center;display:grid}
+.full .phone{height:auto!important}.full .scroll,.full .tabs{position:static}
